@@ -8,6 +8,8 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+## [3.24.0] - 2026-12-02
+
 ### Added
 
 - `SuggestFeatureButton`, a button that asks the user for a feature. A click opens a modal with a text and a field for the idea, then each round of questions that `onNext` returns, each answered by picking one of its options, and a thanks when there is nothing left to ask. `onNext` gets the idea and every answer so far: today the app returns its own list, later the same function can call an API that interviews the user. A failed `onNext` shows a toast, so the app needs a `Toaster`. Every text has an English default. The types `SuggestFeatureButtonProps`, `FeatureQuestion`, `FeatureAnswer` and `FeatureSuggestion` come with it
@@ -684,7 +686,8 @@ Replace the shade with the class of the `color` being tested, for example `/(^|\
 
 The message of `Error` is `text-zl-danger`. `none` and `ghost` didn't change.
 
-[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.23.2...HEAD
+[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.24.0...HEAD
+[3.24.0]: https://github.com/alexandregme/zljs/compare/v3.23.2...v3.24.0
 [3.23.2]: https://github.com/alexandregme/zljs/compare/v3.23.1...v3.23.2
 [3.23.1]: https://github.com/alexandregme/zljs/compare/v3.23.0...v3.23.1
 [3.23.0]: https://github.com/alexandregme/zljs/compare/v3.22.0...v3.23.0
