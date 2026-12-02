@@ -119,6 +119,10 @@ describe("<TopNav /> - Custom Props", () => {
         navLabel="Menu principal"
         menuLabel="Abrir menu"
         accountLabel="Conta"
+        suggest={{
+          label: "Sugerir funcionalidade",
+          onNext: () => Promise.resolve([]),
+        }}
         share={{ label: "Compartilhar app" }}
         logout={{
           label: "Sair",
@@ -144,10 +148,30 @@ describe("<TopNav /> - Custom Props", () => {
     ).not.toHaveAttribute("aria-current");
 
     openAccount("Conta");
+    const suggest = screen.getByRole("button", {
+      name: "Sugerir funcionalidade",
+    });
 
+    expect(suggest).toHaveTextContent("Sugerir funcionalidade");
+    expect(
+      suggest.compareDocumentPosition(
+        screen.getByRole("group", { name: "Theme" }),
+      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(
       screen.getByRole("button", { name: "Compartilhar app" }),
     ).toHaveTextContent("Compartilhar app");
+
+    fireEvent.click(suggest);
+    fireEvent.pointerDown(
+      within(
+        screen.getByRole("dialog", { name: "Sugerir funcionalidade" }),
+      ).getByRole("textbox"),
+    );
+
+    expect(screen.getByText("Alexandre Mendes")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Close" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Sair" }));
     const dialog = screen.getByRole("dialog", { name: "Sair da conta?" });
@@ -264,6 +288,9 @@ describe("<TopNav /> - Custom Props", () => {
       screen.getByRole("button", { name: "Sign out" }),
     ).toBeInTheDocument();
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Suggest a feature" }),
+    ).toHaveTextContent("Suggest a feature");
     expect(
       screen.queryByRole("button", { name: "Install app" }),
     ).not.toBeInTheDocument();

@@ -51,6 +51,7 @@ export const iconNames = [
   "Stethoscope",
   "LogIn",
   "Megaphone",
+  "Lightbulb",
   "LayoutDashboard",
   "Smile",
   "Frown",

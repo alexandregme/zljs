@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { InstallAppButton } from "../../features/app/components/install-app-button";
 import { ThemeToggle } from "../../features/app/components/theme-toggle";
 import { ShareAppButton } from "../../features/app/components/share-app-button";
+import { SuggestFeatureButton } from "../../features/app/components/suggest-feature-button";
 import { useInstallApp } from "../../features/app/hooks";
 import { SignOutButton } from "../../features/auth/components/sign-out";
 import { Button } from "../button";
@@ -22,6 +23,7 @@ export const TopNav = ({
   navLabel = "Main navigation",
   menuLabel = "Menu",
   accountLabel = "Account",
+  suggest = {},
   theme = {},
   share = {},
   install = {},
@@ -132,6 +134,7 @@ export const TopNav = ({
       {accountOpen && (
         <div className={styles.account()}>
           <div className={styles.actions()}>
+            <SuggestFeatureButton {...suggest} />
             <ThemeToggle
               size="lg"
               label={theme.label ?? "Theme"}

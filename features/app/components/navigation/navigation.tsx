@@ -17,6 +17,7 @@ export const Navigation = ({
   navLabel,
   menuLabel,
   accountLabel,
+  suggest,
   theme,
   share,
   install,
@@ -44,6 +45,7 @@ export const Navigation = ({
         homeHref={homeHref}
         homeLabel={homeLabel}
         navLabel={navLabel}
+        suggest={suggest}
         theme={theme}
         share={share}
         logout={logout}
@@ -62,6 +64,7 @@ export const Navigation = ({
       navLabel={navLabel}
       menuLabel={menuLabel}
       accountLabel={accountLabel}
+      suggest={suggest}
       theme={theme}
       share={share}
       install={install}
