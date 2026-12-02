@@ -87,6 +87,9 @@ describe("<Sidebar /> - Default Props", () => {
       screen.getByRole("button", { name: COLLAPSE_LABEL }),
     ).toHaveTextContent(COLLAPSE_LABEL);
     expect(
+      screen.getByRole("button", { name: "Suggest a feature" }),
+    ).toHaveTextContent("Suggest a feature");
+    expect(
       within(screen.getByRole("group", { name: "Theme" })).getAllByRole(
         "button",
       ),
@@ -127,6 +130,10 @@ describe("<Sidebar /> - Custom Props", () => {
         homeHref="/start"
         homeLabel="Enterprise"
         navLabel="Menu principal"
+        suggest={{
+          label: "Sugerir funcionalidade",
+          onNext: () => Promise.resolve([]),
+        }}
         theme={{
           label: "Tema",
           systemLabel: "Sistema",
@@ -137,8 +144,16 @@ describe("<Sidebar /> - Custom Props", () => {
       />,
     );
     const homeLink = screen.getByRole("link", { name: "Enterprise" });
+    const suggest = screen.getByRole("button", {
+      name: "Sugerir funcionalidade",
+    });
     const theme = screen.getByRole("group", { name: "Tema" });
     const share = screen.getByRole("button", { name: "Compartilhar app" });
+
+    expect(suggest).toHaveTextContent("Sugerir funcionalidade");
+    expect(
+      suggest.compareDocumentPosition(theme) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
 
     expect(
       within(theme).getByRole("button", { name: "Sistema" }),
@@ -215,6 +230,9 @@ describe("<Sidebar /> - Custom Props", () => {
     expect(screen.queryByRole("group")).not.toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Theme: System" }),
+    ).toHaveTextContent("");
+    expect(
+      screen.getByRole("button", { name: "Suggest a feature" }),
     ).toHaveTextContent("");
     expect(screen.getByRole("button", { name: "Share app" })).toHaveTextContent(
       "",

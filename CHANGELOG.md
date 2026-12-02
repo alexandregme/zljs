@@ -8,6 +8,16 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+### Added
+
+- `SuggestFeatureButton`, a button that asks the user for a feature. A click opens a modal with a text and a field for the idea, then each round of questions that `onNext` returns, each answered by picking one of its options, and a thanks when there is nothing left to ask. `onNext` gets the idea and every answer so far: today the app returns its own list, later the same function can call an API that interviews the user. A failed `onNext` shows a toast, so the app needs a `Toaster`. Every text has an English default. The types `SuggestFeatureButtonProps`, `FeatureQuestion`, `FeatureAnswer` and `FeatureSuggestion` come with it
+- `Sidebar` and `TopNav`, and so `Navigation`, always show it, over the theme buttons. In a collapsed `Sidebar` only its icon shows. The new optional `suggest` takes its texts and `onNext`. Without `onNext` the modal goes from the idea straight to the thanks, and the idea is sent nowhere
+- The `Lightbulb` icon
+
+#### Migration
+
+Every app that renders `Navigation`, `Sidebar` or `TopNav` gets the new button, in English. Find them with `grep -rnE '<(Navigation|Sidebar|TopNav)\b' --include='*.tsx' --exclude-dir=node_modules .`. An app in another language passes the texts in `suggest`, as it does for `share` and `theme`: `label`, `intro`, `descriptionLabel`, `startLabel`, `continueLabel`, `loadingLabel`, `thanks`, `closeLabel` and `errorMessage`, and `title` when it differs from `label`. Pass `onNext` only when the app has somewhere to send the suggestion. Nothing else changes
+
 ## [3.23.2] - 2026-11-26
 
 ### Fixed

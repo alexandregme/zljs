@@ -269,12 +269,44 @@ export const Installs: Story = {
   },
 };
 
+export const Suggests: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The first line of the account panel is a button that asks the user for a feature, over the theme buttons. It is a `SuggestFeatureButton`: it opens a modal with a field for the idea, then each round of questions `onNext` returns, each answered by picking one of its options. The button is always shown. `suggest` takes its texts, all with English defaults, and `onNext`: without it the idea is sent nowhere, so pass it to receive the suggestion. This story opens the account and the modal, so axe checks it.",
+      },
+    },
+  },
+  args: {
+    ...requiredProps,
+    suggest: {
+      label: "Sugerir funcionalidade",
+      onNext: () => Promise.resolve([]),
+    },
+  },
+  play: async ({ canvas, canvasElement, userEvent }) => {
+    await userEvent.click(canvas.getByRole("button", { name: "Account" }));
+    await expectControlsToHoldContrast(canvasElement);
+
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Sugerir funcionalidade" }),
+    );
+
+    await expect(
+      await within(document.body).findByRole("dialog", {
+        name: "Sugerir funcionalidade",
+      }),
+    ).toBeVisible();
+  },
+};
+
 export const Themes: Story = {
   parameters: {
     docs: {
       description: {
         story:
-          "The first line of the account panel has the theme buttons, a `ThemeToggle`: the system, the default, which follows the device, then light and dark, with the one in use marked. The choice is kept in the browser. The bar itself follows the theme: a white surface in the light one and a dark surface in the dark one. `theme` takes their texts, `label`, `systemLabel`, `lightLabel` and `darkLabel`, all with English defaults. This story opens the account, chooses the dark theme, checks the contrast of the controls in it and goes back to the system.",
+          "The account panel has the theme buttons on their own line, under the suggest button. They are a `ThemeToggle`: the system, the default, which follows the device, then light and dark, with the one in use marked. The choice is kept in the browser. The bar itself follows the theme: a white surface in the light one and a dark surface in the dark one. `theme` takes their texts, `label`, `systemLabel`, `lightLabel` and `darkLabel`, all with English defaults. This story opens the account, chooses the dark theme, checks the contrast of the controls in it and goes back to the system.",
       },
     },
   },

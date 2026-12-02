@@ -1,6 +1,7 @@
 import type { InstallAppButtonProps } from "../../features/app/components/install-app-button";
 import type { ThemeToggleProps } from "../../features/app/components/theme-toggle";
 import type { ShareAppButtonProps } from "../../features/app/components/share-app-button";
+import type { SuggestFeatureButtonProps } from "../../features/app/components/suggest-feature-button";
 import type { SignOutButtonProps } from "../../features/auth/components/sign-out";
 import type { SidebarSection, SidebarUser } from "../sidebar";
 
@@ -22,15 +23,22 @@ export interface TopNavProps {
   /** The accessible name of the account button. */
   accountLabel?: string;
   /**
-   * The texts of the theme buttons, the first line of the account panel:
-   * `label`, the name of the group, and `systemLabel`, `lightLabel` and
+   * The button that asks the user for a feature, the first line of the
+   * account panel, over the theme buttons: its texts and `onNext`, which gets
+   * each round of questions. It is always shown. Without `onNext` the idea is
+   * sent nowhere, so pass it to receive the suggestion.
+   */
+  suggest?: Partial<Omit<SuggestFeatureButtonProps, "iconOnly" | "size">>;
+  /**
+   * The texts of the theme buttons, a line of the account panel over the share
+   * button: `label`, the name of the group, and `systemLabel`, `lightLabel` and
    * `darkLabel`, the name of each theme.
    */
   theme?: Partial<Omit<ThemeToggleProps, "iconOnly" | "size">>;
   /**
-   * The share button, the second line of the account panel: its texts (`label`,
-   * `copiedMessage` and `errorMessage`) and what goes with the address of the
-   * app (`title` and `text`).
+   * The share button, the line of the account panel under the theme buttons:
+   * its texts (`label`, `copiedMessage` and `errorMessage`) and what goes with
+   * the address of the app (`title` and `text`).
    */
   share?: Partial<Omit<ShareAppButtonProps, "iconOnly" | "size">>;
   /**

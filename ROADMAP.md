@@ -100,6 +100,17 @@ The light and the dark theme came with the theme buttons of `Sidebar` and `TopNa
 
 ---
 
+## Suggest a feature
+
+`SuggestFeatureButton` is in, always shown by `Sidebar`, `TopNav` and `Navigation`, with its texts and `onNext` in `suggest`. Its questions come from the app's `onNext`. Still to come, by the maintainer's choice:
+
+1. An API behind `onNext` that interviews the user, as the `zl:grill` skill of zl-ai-toolkit does, and returns each round
+2. A free answer ("Other") on a question, only when the API asks for it
+3. A short description under each option, and questions with more than one answer
+4. Where a complete suggestion goes: a GitHub issue of the app, its `docs/memory/`, or both
+
+---
+
 ## Shared Backend Components (chat-core)
 
 1. Mongo connection module (shared Mongoose config + connection health)
