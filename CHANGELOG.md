@@ -8,6 +8,8 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+## [3.24.1] - 2026-12-03
+
 ### Changed
 
 - In `Sidebar` and in the account panel of `TopNav`, and so in `Navigation`, the links of the app come first, the share button, the install button and the suggest button, and the theme buttons follow in a block of their own, set apart by a line
@@ -691,7 +693,8 @@ Replace the shade with the class of the `color` being tested, for example `/(^|\
 
 The message of `Error` is `text-zl-danger`. `none` and `ghost` didn't change.
 
-[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.24.0...HEAD
+[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.24.1...HEAD
+[3.24.1]: https://github.com/alexandregme/zljs/compare/v3.24.0...v3.24.1
 [3.24.0]: https://github.com/alexandregme/zljs/compare/v3.23.2...v3.24.0
 [3.23.2]: https://github.com/alexandregme/zljs/compare/v3.23.1...v3.23.2
 [3.23.1]: https://github.com/alexandregme/zljs/compare/v3.23.0...v3.23.1
