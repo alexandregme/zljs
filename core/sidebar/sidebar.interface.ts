@@ -32,21 +32,22 @@ export interface SidebarProps {
   /** The accessible name of the navigation. */
   navLabel?: string;
   /**
-   * The button that asks the user for a feature, over the theme buttons: its
+   * The button that asks the user for a feature, under the share button: its
    * texts and `onNext`, which gets each round of questions. It is always
    * shown. Without `onNext` the idea is sent nowhere, so pass it to receive
    * the suggestion.
    */
   suggest?: Partial<Omit<SuggestFeatureButtonProps, "iconOnly" | "size">>;
   /**
-   * The texts of the theme buttons, over the share button: `label`, the name
+   * The texts of the theme buttons, in a block of their own under the links
+   * of the app, over the user: `label`, the name
    * of the group, and `systemLabel`, `lightLabel` and `darkLabel`, the name of
    * each theme. Collapsed, the three become one button that goes to the next
    * theme on each click.
    */
   theme?: Partial<Omit<ThemeToggleProps, "iconOnly" | "size">>;
   /**
-   * The share button, over the user: its texts (`label`, `copiedMessage` and
+   * The share button, the first link of the app, over the suggest button: its texts (`label`, `copiedMessage` and
    * `errorMessage`) and what goes with the address of the app (`title` and
    * `text`).
    */

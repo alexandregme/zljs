@@ -133,15 +133,8 @@ export const TopNav = ({
 
       {accountOpen && (
         <div className={styles.account()}>
+          {/* The links of the app, then the theme apart, each block under a line. */}
           <div className={styles.actions()}>
-            <SuggestFeatureButton {...suggest} />
-            <ThemeToggle
-              size="lg"
-              label={theme.label ?? "Theme"}
-              systemLabel={theme.systemLabel}
-              lightLabel={theme.lightLabel}
-              darkLabel={theme.darkLabel}
-            />
             <ShareAppButton
               label={share.label ?? "Share app"}
               title={share.title}
@@ -158,6 +151,16 @@ export const TopNav = ({
                 onPrompt={installApp.prompt}
               />
             )}
+            <SuggestFeatureButton {...suggest} />
+          </div>
+          <div className={styles.actions()}>
+            <ThemeToggle
+              size="lg"
+              label={theme.label ?? "Theme"}
+              systemLabel={theme.systemLabel}
+              lightLabel={theme.lightLabel}
+              darkLabel={theme.darkLabel}
+            />
           </div>
           <div className={styles.profile()}>
             <div className={styles.user()}>

@@ -8,6 +8,10 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+### Changed
+
+- In `Sidebar` and in the account panel of `TopNav`, and so in `Navigation`, the links of the app come first, the share button, the install button and the suggest button, and the theme buttons follow in a block of their own, set apart by a line
+
 ## [3.24.0] - 2026-12-02
 
 ### Added

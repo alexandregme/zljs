@@ -152,15 +152,20 @@ describe("<TopNav /> - Custom Props", () => {
       name: "Sugerir funcionalidade",
     });
 
+    const share = screen.getByRole("button", { name: "Compartilhar app" });
+    const theme = screen.getByRole("group", { name: "Theme" });
+
+    // The links of the app, then the theme in a block of its own.
     expect(suggest).toHaveTextContent("Sugerir funcionalidade");
+    expect(share).toHaveTextContent("Compartilhar app");
     expect(
-      suggest.compareDocumentPosition(
-        screen.getByRole("group", { name: "Theme" }),
-      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+      share.compareDocumentPosition(suggest) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(
-      screen.getByRole("button", { name: "Compartilhar app" }),
-    ).toHaveTextContent("Compartilhar app");
+      suggest.compareDocumentPosition(theme) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+    expect(share.parentElement).toBe(suggest.parentElement);
+    expect(share.parentElement).not.toContainElement(theme);
 
     fireEvent.click(suggest);
     fireEvent.pointerDown(
@@ -301,7 +306,7 @@ describe("<TopNav /> - Custom Props", () => {
     expect(screen.queryByText("Alexandre Mendes")).not.toBeInTheDocument();
   });
 
-  it("shows the theme buttons of <TopNav /> with the texts of theme, before the share button", () => {
+  it("shows the theme buttons of <TopNav /> with the texts of theme, after the share button", () => {
     render(
       <TopNav
         {...REQUIRED_PROPS}
@@ -328,7 +333,7 @@ describe("<TopNav /> - Custom Props", () => {
       within(theme).getByRole("button", { name: "Escuro" }),
     ).toBeInTheDocument();
     expect(
-      theme.compareDocumentPosition(share) & Node.DOCUMENT_POSITION_FOLLOWING,
+      share.compareDocumentPosition(theme) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
   });
 
@@ -405,6 +410,11 @@ describe("<TopNav /> - Custom Props", () => {
       install.compareDocumentPosition(user) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(install.parentElement).toBe(share.parentElement);
+    expect(
+      install.compareDocumentPosition(
+        screen.getByRole("button", { name: "Suggest a feature" }),
+      ) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(install.parentElement).not.toContainElement(user);
     expect(install.parentElement).not.toContainElement(logout);
 

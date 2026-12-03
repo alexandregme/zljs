@@ -98,15 +98,8 @@ export const Sidebar = ({
         ))}
       </nav>
 
+      {/* The links of the app, then the theme apart, each block under a line. */}
       <div className={actions()}>
-        <SuggestFeatureButton {...suggest} iconOnly={collapsed} />
-        <ThemeToggle
-          label={theme.label ?? "Theme"}
-          iconOnly={collapsed}
-          systemLabel={theme.systemLabel}
-          lightLabel={theme.lightLabel}
-          darkLabel={theme.darkLabel}
-        />
         <ShareAppButton
           label={share.label ?? "Share app"}
           iconOnly={collapsed}
@@ -114,6 +107,17 @@ export const Sidebar = ({
           text={share.text}
           copiedMessage={share.copiedMessage}
           errorMessage={share.errorMessage}
+        />
+        <SuggestFeatureButton {...suggest} iconOnly={collapsed} />
+      </div>
+
+      <div className={actions()}>
+        <ThemeToggle
+          label={theme.label ?? "Theme"}
+          iconOnly={collapsed}
+          systemLabel={theme.systemLabel}
+          lightLabel={theme.lightLabel}
+          darkLabel={theme.darkLabel}
         />
       </div>
 

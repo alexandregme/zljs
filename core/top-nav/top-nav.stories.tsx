@@ -134,7 +134,7 @@ export const Accounts: Story = {
     docs: {
       description: {
         story:
-          "The account button opens two rows. The first has what the user can do with the app, one per line: the theme buttons, the share button and, where the browser can install the app, the install button. The second has the name and the email of `user`, with the logout button beside them. A long name or email is cut with an ellipsis. Only one of the two panels is open at a time. The logout button is a `SignOutButton`: a tap opens a modal that asks first, and `onLogout` is called when the user confirms. When it returns a promise that rejects, an error toast shows, so the app needs a `Toaster`. This story opens the account, so axe checks it.",
+          "The account button opens two rows. The first has what the user can do with the app, one per line: the links of the app, which are the share button, the install button where the browser can install the app, and the suggest button, then, under a line, the theme buttons. The second has the name and the email of `user`, with the logout button beside them. A long name or email is cut with an ellipsis. Only one of the two panels is open at a time. The logout button is a `SignOutButton`: a tap opens a modal that asks first, and `onLogout` is called when the user confirms. When it returns a promise that rejects, an error toast shows, so the app needs a `Toaster`. This story opens the account, so axe checks it.",
       },
     },
   },
@@ -244,7 +244,7 @@ export const Installs: Story = {
     docs: {
       description: {
         story:
-          "On a phone, the account panel gets an install button on its own line, after the share button and over the user and the logout button: it puts the app on the home screen, to open like an installed app. It only shows when the browser can do it. Where the browser offers the install, as Chrome on Android does for an app with a web app manifest, a tap shows the install dialog of the browser. On an iPhone, which has no dialog, a tap opens a modal with the steps. Opened from the home screen, or in a browser that can't install, there is no button. `install` takes its texts: `label`, `instructionsTitle` and `instructions`, all with English defaults. This story sends the offer a browser sends and opens the account, so axe checks the button.",
+          "On a phone, the account panel gets an install button on its own line, after the share button and over the suggest button: it puts the app on the home screen, to open like an installed app. It only shows when the browser can do it. Where the browser offers the install, as Chrome on Android does for an app with a web app manifest, a tap shows the install dialog of the browser. On an iPhone, which has no dialog, a tap opens a modal with the steps. Opened from the home screen, or in a browser that can't install, there is no button. `install` takes its texts: `label`, `instructionsTitle` and `instructions`, all with English defaults. This story sends the offer a browser sends and opens the account, so axe checks the button.",
       },
     },
   },
@@ -274,7 +274,7 @@ export const Suggests: Story = {
     docs: {
       description: {
         story:
-          "The first line of the account panel is a button that asks the user for a feature, over the theme buttons. It is a `SuggestFeatureButton`: it opens a modal with a field for the idea, then each round of questions `onNext` returns, each answered by picking one of its options. The button is always shown. `suggest` takes its texts, all with English defaults, and `onNext`: without it the idea is sent nowhere, so pass it to receive the suggestion. This story opens the account and the modal, so axe checks it.",
+          "The last link of the app in the account panel is a button that asks the user for a feature, over the line that sets the theme buttons apart. It is a `SuggestFeatureButton`: it opens a modal with a field for the idea, then each round of questions `onNext` returns, each answered by picking one of its options. The button is always shown. `suggest` takes its texts, all with English defaults, and `onNext`: without it the idea is sent nowhere, so pass it to receive the suggestion. This story opens the account and the modal, so axe checks it.",
       },
     },
   },
@@ -341,7 +341,7 @@ export const Shares: Story = {
     docs: {
       description: {
         story:
-          "The second line of the account panel is the share button, a `ShareAppButton`: it shares the address of the app, so the user can send it to someone who then logs in and asks for access. On a phone a tap opens the share dialog of the browser. In a browser with no share dialog a tap copies the address and a toast says so, so the app needs a `Toaster`. `share` takes its texts, `label`, `copiedMessage` and `errorMessage`, all with English defaults, and what goes with the address: `title`, by default the title of the page, and `text`. The address is always the origin of the page, the app itself. This story gives the browser a share dialog, opens the account and taps.",
+          "The first line of the account panel is the share button, a `ShareAppButton`: it shares the address of the app, so the user can send it to someone who then logs in and asks for access. On a phone a tap opens the share dialog of the browser. In a browser with no share dialog a tap copies the address and a toast says so, so the app needs a `Toaster`. `share` takes its texts, `label`, `copiedMessage` and `errorMessage`, all with English defaults, and what goes with the address: `title`, by default the title of the page, and `text`. The address is always the origin of the page, the app itself. This story gives the browser a share dialog, opens the account and taps.",
       },
     },
   },
