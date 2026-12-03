@@ -23,20 +23,21 @@ export interface TopNavProps {
   /** The accessible name of the account button. */
   accountLabel?: string;
   /**
-   * The button that asks the user for a feature, the first line of the
-   * account panel, over the theme buttons: its texts and `onNext`, which gets
+   * The button that asks the user for a feature, the last link of the app in
+   * the account panel, over the theme buttons: its texts and `onNext`, which gets
    * each round of questions. It is always shown. Without `onNext` the idea is
    * sent nowhere, so pass it to receive the suggestion.
    */
   suggest?: Partial<Omit<SuggestFeatureButtonProps, "iconOnly" | "size">>;
   /**
-   * The texts of the theme buttons, a line of the account panel over the share
-   * button: `label`, the name of the group, and `systemLabel`, `lightLabel` and
+   * The texts of the theme buttons, in a block of their own in the account
+   * panel, under the links of the app and over the user: `label`, the name of
+   * the group, and `systemLabel`, `lightLabel` and
    * `darkLabel`, the name of each theme.
    */
   theme?: Partial<Omit<ThemeToggleProps, "iconOnly" | "size">>;
   /**
-   * The share button, the line of the account panel under the theme buttons:
+   * The share button, the first line of the account panel:
    * its texts (`label`, `copiedMessage` and `errorMessage`) and what goes with
    * the address of the app (`title` and `text`).
    */

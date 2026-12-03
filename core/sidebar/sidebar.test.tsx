@@ -150,10 +150,17 @@ describe("<Sidebar /> - Custom Props", () => {
     const theme = screen.getByRole("group", { name: "Tema" });
     const share = screen.getByRole("button", { name: "Compartilhar app" });
 
+    // The links of the app, then the theme in a block of its own.
+    expect(share).toHaveTextContent("Compartilhar app");
     expect(suggest).toHaveTextContent("Sugerir funcionalidade");
+    expect(
+      share.compareDocumentPosition(suggest) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(
       suggest.compareDocumentPosition(theme) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
+    expect(share.parentElement).toBe(suggest.parentElement);
+    expect(share.parentElement).not.toContainElement(theme);
 
     expect(
       within(theme).getByRole("button", { name: "Sistema" }),
@@ -165,11 +172,7 @@ describe("<Sidebar /> - Custom Props", () => {
       within(theme).getByRole("button", { name: "Escuro" }),
     ).toBeInTheDocument();
     expect(
-      theme.compareDocumentPosition(share) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(share).toHaveTextContent("Compartilhar app");
-    expect(
-      share.compareDocumentPosition(screen.getByText("Alexandre Mendes")) &
+      theme.compareDocumentPosition(screen.getByText("Alexandre Mendes")) &
         Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
 

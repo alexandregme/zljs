@@ -305,7 +305,7 @@ export const Suggests: Story = {
     docs: {
       description: {
         story:
-          "A button over the theme buttons asks the user for a feature. It is a `SuggestFeatureButton`: it opens a modal with a field for the idea, then each round of questions `onNext` returns, each answered by picking one of its options. The button is always shown. `suggest` takes its texts, all with English defaults, and `onNext`: without it the idea is sent nowhere, so pass it to receive the suggestion. Collapsed, only its icon shows. This story opens the modal, so axe checks it.",
+          "A button under the share button asks the user for a feature. It is a `SuggestFeatureButton`: it opens a modal with a field for the idea, then each round of questions `onNext` returns, each answered by picking one of its options. The button is always shown. `suggest` takes its texts, all with English defaults, and `onNext`: without it the idea is sent nowhere, so pass it to receive the suggestion. Collapsed, only its icon shows. This story opens the modal, so axe checks it.",
       },
     },
   },
@@ -336,7 +336,7 @@ export const Themes: Story = {
     docs: {
       description: {
         story:
-          "The theme buttons have their own line over the share button, under the suggest button. They are a `ThemeToggle`: the system, the default, which follows the device, then light and dark, with the one in use marked. The choice is kept in the browser. The sidebar itself follows the theme: a white surface in the light one and a dark surface in the dark one. Collapsed, the three become one button that goes to the next theme on each click. `theme` takes their texts, `label`, `systemLabel`, `lightLabel` and `darkLabel`, all with English defaults. This story chooses the dark theme, checks the contrast of the controls in it and goes back to the system.",
+          "The theme buttons have a block of their own, under a line, between the links of the app (share and suggest) and the user. They are a `ThemeToggle`: the system, the default, which follows the device, then light and dark, with the one in use marked. The choice is kept in the browser. The sidebar itself follows the theme: a white surface in the light one and a dark surface in the dark one. Collapsed, the three become one button that goes to the next theme on each click. `theme` takes their texts, `label`, `systemLabel`, `lightLabel` and `darkLabel`, all with English defaults. This story chooses the dark theme, checks the contrast of the controls in it and goes back to the system.",
       },
     },
   },
@@ -372,7 +372,7 @@ export const Shares: Story = {
     docs: {
       description: {
         story:
-          "The share button has its own line over the user. It is a `ShareAppButton`: it shares the address of the app, so the user can send it to someone who then logs in and asks for access. Where the browser has a share dialog a click opens it, and where it has none a click copies the address and a toast says so, so the app needs a `Toaster`. Collapsed, only its icon shows. `share` takes its texts, `label`, `copiedMessage` and `errorMessage`, all with English defaults, and what goes with the address: `title`, by default the title of the page, and `text`. The address is always the origin of the page, the app itself. This story gives the browser a share dialog and clicks.",
+          "The share button is the first link of the app, over the suggest button, and a line sets the links apart from the theme buttons under them. It is a `ShareAppButton`: it shares the address of the app, so the user can send it to someone who then logs in and asks for access. Where the browser has a share dialog a click opens it, and where it has none a click copies the address and a toast says so, so the app needs a `Toaster`. Collapsed, only its icon shows. `share` takes its texts, `label`, `copiedMessage` and `errorMessage`, all with English defaults, and what goes with the address: `title`, by default the title of the page, and `text`. The address is always the origin of the page, the app itself. This story gives the browser a share dialog and clicks.",
       },
     },
   },
