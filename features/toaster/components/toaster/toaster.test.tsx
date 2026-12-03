@@ -89,6 +89,23 @@ describe("<Toaster /> - Custom Props", () => {
     );
   });
 
+  it("shows and copies the description of a store toast in <Toaster />", async () => {
+    const writeText = stubClipboard();
+    render(<Toaster />);
+
+    act(() => {
+      useToastStore.getState().error(ERROR_MESSAGE, ERROR_DESCRIPTION);
+    });
+    fireEvent.click(await screen.findByRole("button", { name: "Copy" }));
+
+    expect(screen.getByText(ERROR_DESCRIPTION)).toBeInTheDocument();
+    await waitFor(() => {
+      expect(writeText).toHaveBeenCalledWith(
+        `${ERROR_MESSAGE}\n${ERROR_DESCRIPTION}`,
+      );
+    });
+  });
+
   it("copies only the message when the toast in <Toaster /> has no text description", async () => {
     const writeText = stubClipboard();
     render(<Toaster />);
@@ -178,6 +195,17 @@ describe("<Toaster /> - Styles", () => {
     expect(list.style.getPropertyValue("--success-text")).toBe(
       "var(--color-zl-success-strong)",
     );
+  });
+
+  it("renders <Toaster /> clickable over a modal, which turns clicks off on the body", async () => {
+    render(<Toaster />);
+
+    act(() => {
+      useToastStore.getState().error(MESSAGE);
+    });
+    await screen.findByText(MESSAGE);
+
+    expect(screen.getByRole("list").style.pointerEvents).toBe("auto");
   });
 
   it("renders <Toaster /> with a focus outline on the toast and its close button", async () => {

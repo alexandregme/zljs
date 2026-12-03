@@ -13,7 +13,10 @@ export const Toaster = () => {
   useEffect(() => {
     toasts.forEach((t) => {
       // Sonner numbers its own toasts from 1 too, so a number could replace one.
-      toast[t.type](t.message, { id: `store-${t.id}` });
+      toast[t.type](t.message, {
+        id: `store-${t.id}`,
+        description: t.description,
+      });
       removeToast(t.id);
     });
   }, [toasts, removeToast]);
