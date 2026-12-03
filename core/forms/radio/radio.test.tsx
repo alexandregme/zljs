@@ -121,6 +121,12 @@ describe("<Radio /> - Custom Props", () => {
 });
 
 describe("<Radio /> - Styles", () => {
+  it("renders <Radio /> with a label the user can select and copy", () => {
+    render(<Radio label={LABEL} name={NAME} value={VALUE} />);
+
+    expect(screen.getByText(LABEL)).not.toHaveClass("select-none");
+  });
+
   it("renders <Radio /> with the theme color and a real focus outline", () => {
     render(<Radio label={LABEL} name={NAME} value={VALUE} />);
     const radio = screen.getByRole("radio");

@@ -179,6 +179,12 @@ describe("<Checkbox /> - Custom Props", () => {
 });
 
 describe("<Checkbox /> - Styles", () => {
+  it("renders <Checkbox /> with a label the user can select and copy", () => {
+    render(<Checkbox label={LABEL} />);
+
+    expect(screen.getByText(LABEL)).not.toHaveClass("select-none");
+  });
+
   it("renders <Checkbox /> with variant card", () => {
     render(<Checkbox variant="card" label={LABEL} />);
     const label = screen.getByRole("checkbox").closest("label");
