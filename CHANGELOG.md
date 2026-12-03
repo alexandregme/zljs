@@ -12,6 +12,10 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 - A `description` on the toasts of `useToastStore`: `error(message, description)`, and the same in `success`, `info`, `warning` and `addToast`, shows a line under the message, such as the reason of an error, which `Copy` copies too
 
+### Changed
+
+- A press outside a `Modal`, and so a `ConnectedModal`, no longer closes it, so a stray tap doesn't lose what the user wrote in it. The close button and the Escape key still do
+
 ### Fixed
 
 - The toasts of `Toaster` take a click over an open `Modal`, so `Copy` works on an error a modal caused. The modal turned clicks off on the page around it, the toasts included

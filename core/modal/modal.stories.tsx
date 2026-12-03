@@ -248,5 +248,13 @@ const InteractiveTemplate = () => {
 };
 
 export const Interactive: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "The close button and the Escape key call `onClose`. A press outside the modal doesn't, so a stray tap doesn't lose what the user wrote in it.",
+      },
+    },
+  },
   render: () => <InteractiveTemplate />,
 };
