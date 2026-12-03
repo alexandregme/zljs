@@ -32,5 +32,5 @@ export const checkbox = tv({
 });
 
 export const label = tv({
-  base: "min-w-0 flex-1 text-sm text-zl-text-soft select-none",
+  base: "min-w-0 flex-1 text-sm text-zl-text-soft",
 });

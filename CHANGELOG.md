@@ -11,6 +11,7 @@ A change that needs action in an app has a **Migration** note. When updating, re
 ### Changed
 
 - In `Sidebar` and in the account panel of `TopNav`, and so in `Navigation`, the links of the app come first, the share button, the install button and the suggest button, and the theme buttons follow in a block of their own, set apart by a line
+- The text of the options of `Radio` and `Checkbox` can be selected and copied: their labels lost `select-none`. A click on the text still picks the option
 
 ## [3.24.0] - 2026-12-02
 
