@@ -18,6 +18,27 @@ describe("ToastStore", () => {
     expect(toast!.type).toBe("error");
   });
 
+  it("adds a toast with a description", () => {
+    useToastStore.getState().error("Couldn't send", "429 Too many");
+    const [toast] = useToastStore.getState().toasts;
+
+    expect(toast).toEqual(
+      expect.objectContaining({
+        message: "Couldn't send",
+        type: "error",
+        description: "429 Too many",
+      }),
+    );
+  });
+
+  it("adds a toast with no description key when none is given", () => {
+    useToastStore.getState().success("Saved");
+
+    expect(useToastStore.getState().toasts[0]).not.toHaveProperty(
+      "description",
+    );
+  });
+
   it("adds a toast with custom type", () => {
     useToastStore.getState().addToast("Done", "success");
     const [toast] = useToastStore.getState().toasts;

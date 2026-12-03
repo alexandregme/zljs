@@ -15,7 +15,10 @@ export const toaster = tv({
 });
 
 // The colors are written out so Tailwind finds these theme values in the source.
+// An open modal turns off the clicks of the page around it, through the body;
+// the toasts turn them back on, so their buttons work over a modal.
 export const toasterColors = {
+  pointerEvents: "auto",
   "--success-text": "var(--color-zl-success-strong)",
   "--success-bg":
     "color-mix(in oklab, var(--color-zl-success) 15%, var(--color-zl-surface))",

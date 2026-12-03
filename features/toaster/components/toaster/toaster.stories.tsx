@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Button, toast, useToastStore } from "@zljs/core";
+import { Button, Modal, toast, useToastStore } from "@zljs/core";
 import {
   focusOutlineContrast,
   hoverTextContrast,
   textContrast,
 } from "@test-utils";
-import { expect, waitFor } from "storybook/test";
+import { expect, fn, waitFor } from "storybook/test";
 import { Toaster } from "./toaster";
 
 export default {
@@ -205,6 +205,37 @@ export const Copy: Story = {
           Warning
         </Button>
       </div>
+    </>
+  ),
+};
+
+export const OverAModal: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A toast shows over an open `Modal`, and its buttons take a click: an error of a form in a modal stays readable, and `Copy` works. A click on a toast doesn't close the modal. This story opens a modal, sends an error and clicks `Copy`.",
+      },
+    },
+  },
+  play: async ({ userEvent }) => {
+    toast.error("Couldn't send your answers");
+    await waitForToasts(1);
+    const [copy] = copyButtons();
+
+    // The modal turns clicks off on the body; the toast turns them back on.
+    await expect(getComputedStyle(copy!).pointerEvents).toBe("auto");
+
+    await userEvent.click(copy!);
+
+    await expect(document.querySelector('[role="dialog"]')).toBeInTheDocument();
+  },
+  render: () => (
+    <>
+      <Toaster />
+      <Modal open onClose={fn()} title="Suggest a feature">
+        A modal is open while the toast shows.
+      </Modal>
     </>
   ),
 };

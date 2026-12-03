@@ -9,13 +9,15 @@ export const useToastStore = create<ToastState>()(
   devtools(
     (set, get) => ({
       ...toastInitialState,
-      addToast: (message, type = "error") => {
+      addToast: (message, type = "error", description) => {
         const id = ++toastId;
-        set(
-          (s) => ({ toasts: [...s.toasts, { id, message, type }] }),
-          false,
-          "addToast",
-        );
+        const toast = {
+          id,
+          message,
+          type,
+          ...(description && { description }),
+        };
+        set((s) => ({ toasts: [...s.toasts, toast] }), false, "addToast");
         return id;
       },
       removeToast: (id) =>
@@ -24,10 +26,14 @@ export const useToastStore = create<ToastState>()(
           false,
           "removeToast",
         ),
-      success: (message) => get().addToast(message, "success"),
-      error: (message) => get().addToast(message, "error"),
-      info: (message) => get().addToast(message, "info"),
-      warning: (message) => get().addToast(message, "warning"),
+      success: (message, description) =>
+        get().addToast(message, "success", description),
+      error: (message, description) =>
+        get().addToast(message, "error", description),
+      info: (message, description) =>
+        get().addToast(message, "info", description),
+      warning: (message, description) =>
+        get().addToast(message, "warning", description),
     }),
     toastDevtools,
   ),

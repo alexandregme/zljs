@@ -8,6 +8,14 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+### Added
+
+- A `description` on the toasts of `useToastStore`: `error(message, description)`, and the same in `success`, `info`, `warning` and `addToast`, shows a line under the message, such as the reason of an error, which `Copy` copies too
+
+### Fixed
+
+- The toasts of `Toaster` take a click over an open `Modal`, so `Copy` works on an error a modal caused. The modal turned clicks off on the page around it, the toasts included
+
 ## [3.24.1] - 2026-12-03
 
 ### Changed
