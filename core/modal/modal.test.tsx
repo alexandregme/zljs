@@ -1,4 +1,4 @@
-import { render, screen, fireEvent } from "@testing-library/react";
+import { act, render, screen, fireEvent } from "@testing-library/react";
 import "@testing-library/jest-dom";
 import { Modal } from "./modal";
 
@@ -53,6 +53,21 @@ describe("<Modal /> - Custom Props", () => {
     fireEvent.keyDown(document, { key: "Escape" });
 
     expect(handleClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps Modal open when the user presses outside it", async () => {
+    const handleClose = vi.fn();
+    render(<Modal open onClose={handleClose} title="Title" />);
+
+    // Radix starts listening for a press outside after the modal mounts.
+    await act(async () => {
+      await new Promise((resolve) => setTimeout(resolve, 0));
+    });
+    fireEvent.pointerDown(document.body);
+    fireEvent.click(document.body);
+
+    expect(handleClose).not.toHaveBeenCalled();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
   it("renders close button", () => {

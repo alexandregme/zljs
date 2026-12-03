@@ -5,6 +5,10 @@ export type ModalSize = "xs" | "sm" | "md" | "lg" | "xl" | "full";
 
 export interface ModalProps {
   open: boolean;
+  /**
+   * Called by the close button and the Escape key. A press outside the modal
+   * doesn't close it.
+   */
   onClose: () => void;
   title: string;
   description?: string;
