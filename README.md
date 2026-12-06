@@ -60,6 +60,15 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
+The same file exports the `viewport` of zljs, from `@alexandregme/zljs/next/config`. It draws the page under the safe areas of a phone, such as the notch and the home indicator of an iPhone, which `TopNav` and `BottomNav` keep room for: without it they measure 0, and the bars lose that room.
+
+```tsx
+// app/layout.tsx
+export { viewport } from "@alexandregme/zljs/next/config";
+```
+
+To change a value, spread it into the app's own: `export const viewport: Viewport = { ...zljsViewport, themeColor: "#fff" }`, with `import { viewport as zljsViewport } from "@alexandregme/zljs/next/config"`. It comes from its own entry, not from `@alexandregme/zljs/next`: that one is a client module, and the server, which reads the viewport, would get a reference instead of the values.
+
 ## Colors
 
 The components work with no setup, using the default colors. To use your own, redefine the values you want after importing the styles:
