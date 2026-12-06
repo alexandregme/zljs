@@ -8,6 +8,15 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+### Added
+
+- `@alexandregme/zljs/next/config`, a new entry for the configuration of a Next.js app that the server reads. It is built without `"use client"`, so a root layout can read its values
+- `viewport`, in `/next/config`: the viewport of an app, with `viewportFit: "cover"`, which draws the page under the safe areas of a phone. `TopNav` and `BottomNav` keep room for them, which measures 0 without it: on an iPhone, `BottomNav` was shorter and left a strip under it, by the home indicator
+
+#### Migration
+
+In the root layout (`src/app/layout.tsx`), export the viewport of zljs: `export { viewport } from "@alexandregme/zljs/next/config"`. An app that already exports its own `viewport` (search for `export const viewport`) spreads it instead, keeping only what it adds, such as `export const viewport: Viewport = { ...zljsViewport, maximumScale: 1 }` with `import { viewport as zljsViewport } from "@alexandregme/zljs/next/config"`
+
 ## [3.25.0] - 2026-12-06
 
 ### Added
