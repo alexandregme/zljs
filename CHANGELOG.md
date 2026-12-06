@@ -11,6 +11,12 @@ A change that needs action in an app has a **Migration** note. When updating, re
 ### Added
 
 - A `description` on the toasts of `useToastStore`: `error(message, description)`, and the same in `success`, `info`, `warning` and `addToast`, shows a line under the message, such as the reason of an error, which `Copy` copies too
+- `BottomNav`: a bar of tabs at the bottom of the screen, for an app installed on a phone, with the surface, line and text of `TopNav`. Each item of `items` takes the `icon`, `label` and `href` of a `SidebarItem` and is a tab, its icon over its label, all as wide; the tab of `activeHref` turns primary, with a soft background behind its icon, and gets `aria-current="page"`. An item with `highlight` stays lit on any page and its icon bounces, while the background behind it stays still; the motion stops with Reduce Motion. `navLabel` names the navigation, `"Sections"` by default. It is not fixed to the screen: it goes last in a column as tall as the screen. The types `BottomNavItem` and `BottomNavProps` come with it
+- `variant="tab"` on `Link`: the icon over the label, at least 56px tall, with the safe area of a phone inside the link; with `color="none"` it inherits the text around it and turns to the text color on hover
+
+#### Migration
+
+An app with its own bottom bar, such as a `bottom-nav.tsx` with `usePathname` and a `grid` of `next/link` (search for `safe-area-inset-bottom`), swaps it for `<BottomNav items={...} activeHref={usePathname()} navLabel="..." />`, with its tabs as `{ icon, label, href }` and `highlight: true` on a tab that stays lit, such as a route on the street, and deletes its copy and tests. The column around it (`flex h-dvh flex-col`, the page in `min-h-0 flex-1 overflow-y-auto`) stays in the app
 
 ### Changed
 

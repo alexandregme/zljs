@@ -155,6 +155,38 @@ describe("<Link /> - Styles", () => {
     expect(link).toHaveClass("bg-neutral-500/30");
   });
 
+  it("renders <Link /> with variant tab as a column with the safe area inside", () => {
+    render(
+      <Link href={HREF} variant="tab" color="none" active>
+        Orders
+      </Link>,
+    );
+    const link = screen.getByRole("link", { name: "Orders" });
+
+    expect(link).toHaveClass(
+      "flex-col",
+      "min-h-14",
+      "pb-[calc(0.25rem+env(safe-area-inset-bottom))]",
+      "focus-visible:outline-2",
+      "focus-visible:-outline-offset-2",
+      "hover:text-zl-text",
+    );
+    expect(link).not.toHaveClass("underline");
+    expect(link).not.toHaveClass("bg-neutral-500/30");
+  });
+
+  it("renders <Link /> with variant tab and a color without the hover of none", () => {
+    render(
+      <Link href={HREF} variant="tab">
+        Orders
+      </Link>,
+    );
+    const link = screen.getByRole("link", { name: "Orders" });
+
+    expect(link).toHaveClass("text-zl-primary");
+    expect(link).not.toHaveClass("hover:text-zl-text");
+  });
+
   it("renders an inline <Link /> with active without the active background", () => {
     render(
       <Link href={HREF} active>
