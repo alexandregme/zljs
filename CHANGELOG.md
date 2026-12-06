@@ -8,6 +8,8 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+## [3.26.0] - 2026-12-06
+
 ### Added
 
 - `@alexandregme/zljs/next/config`, a new entry for the configuration of a Next.js app that the server reads. It is built without `"use client"`, so a root layout can read its values
@@ -722,7 +724,8 @@ Replace the shade with the class of the `color` being tested, for example `/(^|\
 
 The message of `Error` is `text-zl-danger`. `none` and `ghost` didn't change.
 
-[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.25.0...HEAD
+[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.26.0...HEAD
+[3.26.0]: https://github.com/alexandregme/zljs/compare/v3.25.0...v3.26.0
 [3.25.0]: https://github.com/alexandregme/zljs/compare/v3.24.1...v3.25.0
 [3.24.1]: https://github.com/alexandregme/zljs/compare/v3.24.0...v3.24.1
 [3.24.0]: https://github.com/alexandregme/zljs/compare/v3.23.2...v3.24.0
