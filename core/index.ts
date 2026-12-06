@@ -30,6 +30,8 @@ export { Heading } from "./heading";
 export type { HeadingProps } from "./heading";
 export { Text } from "./text";
 export type { TextProps, TextVariant } from "./text";
+export { BottomNav } from "./bottom-nav";
+export type { BottomNavItem, BottomNavProps } from "./bottom-nav";
 export { Sidebar } from "./sidebar";
 export type {
   SidebarProps,

@@ -93,7 +93,7 @@ export const Variants: Story = {
     docs: {
       description: {
         story:
-          '`inline`, the default, is a link in a text. `nav` is a row of a menu: 40px tall, as wide as its parent, with no underline, an icon and a label side by side, and a translucent background on hover that works on a light or a dark surface. `active` marks the link to the current page: it sets `aria-current="page"` on both variants, and a `nav` link also gets a background. A `nav` link whose children have no text, such as only an icon, takes its name from `aria-label`. `onClick` is called on a click, before the navigation, such as to close the menu the link is in. `Sidebar` and `TopNav` are built from these.',
+          '`inline`, the default, is a link in a text. `nav` is a row of a menu: 40px tall, as wide as its parent, with no underline, an icon and a label side by side, and a translucent background on hover that works on a light or a dark surface. `active` marks the link to the current page: it sets `aria-current="page"` on every variant, and a `nav` link also gets a background. `tab` is a tab of a bar at the bottom of the screen: the icon over the label, at least 56px tall, with the safe area of a phone inside it, so the strip under the tabs takes the tap too; with color `none` it inherits a soft text that turns to the text color on hover. A `nav` link whose children have no text, such as only an icon, takes its name from `aria-label`. `onClick` is called on a click, before the navigation, such as to close the menu the link is in. `Sidebar` and `TopNav` are built from these.',
       },
     },
   },
@@ -152,6 +152,24 @@ export const Variants: Story = {
         </Link>
         <Link href="/clients" variant="nav" color="none" aria-label="Clients">
           <Icon name="Users" />
+        </Link>
+      </nav>
+      <Heading level={2}>Tab</Heading>
+      <nav
+        aria-label="Tabs"
+        className="grid w-64 auto-cols-fr grid-flow-col border-t border-zl-border bg-zl-surface text-zl-text-soft"
+      >
+        <Link href="/inbox" variant="tab" color="none">
+          <Icon name="ListChecks" size="lg" />
+          <Text as="span" variant="caption">
+            Inbox
+          </Text>
+        </Link>
+        <Link href="/map" variant="tab" color="none">
+          <Icon name="Map" size="lg" />
+          <Text as="span" variant="caption">
+            Map
+          </Text>
         </Link>
       </nav>
     </div>
