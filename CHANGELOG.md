@@ -8,6 +8,8 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+## [3.25.0] - 2026-12-06
+
 ### Added
 
 - A `description` on the toasts of `useToastStore`: `error(message, description)`, and the same in `success`, `info`, `warning` and `addToast`, shows a line under the message, such as the reason of an error, which `Copy` copies too
@@ -711,7 +713,8 @@ Replace the shade with the class of the `color` being tested, for example `/(^|\
 
 The message of `Error` is `text-zl-danger`. `none` and `ghost` didn't change.
 
-[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.24.1...HEAD
+[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.25.0...HEAD
+[3.25.0]: https://github.com/alexandregme/zljs/compare/v3.24.1...v3.25.0
 [3.24.1]: https://github.com/alexandregme/zljs/compare/v3.24.0...v3.24.1
 [3.24.0]: https://github.com/alexandregme/zljs/compare/v3.23.2...v3.24.0
 [3.23.2]: https://github.com/alexandregme/zljs/compare/v3.23.1...v3.23.2
