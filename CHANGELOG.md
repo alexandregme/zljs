@@ -8,6 +8,8 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+## [3.26.1] - 2026-12-07
+
 ### Changed
 
 - The collapse row of `Sidebar` and a `Link` with `variant="tab"`, the tabs of `BottomNav`, are 64px tall, up from 56px for the row and 62px for a tab. On a wide screen that shows both, the line over the collapse button meets the line over `BottomNav`. `BottomNav` grows 2px
@@ -728,7 +730,8 @@ Replace the shade with the class of the `color` being tested, for example `/(^|\
 
 The message of `Error` is `text-zl-danger`. `none` and `ghost` didn't change.
 
-[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.26.0...HEAD
+[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.26.1...HEAD
+[3.26.1]: https://github.com/alexandregme/zljs/compare/v3.26.0...v3.26.1
 [3.26.0]: https://github.com/alexandregme/zljs/compare/v3.25.0...v3.26.0
 [3.25.0]: https://github.com/alexandregme/zljs/compare/v3.24.1...v3.25.0
 [3.24.1]: https://github.com/alexandregme/zljs/compare/v3.24.0...v3.24.1
