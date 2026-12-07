@@ -8,6 +8,8 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+## [3.26.2] - 2026-12-07
+
 ### Fixed
 
 - The title and the close button of `Modal` stay on screen when its content is taller than the screen: only the body scrolls, so the user still knows what the modal is about and can close it. The body takes the keyboard focus, so a text with no control in it can be scrolled too
@@ -734,7 +736,8 @@ Replace the shade with the class of the `color` being tested, for example `/(^|\
 
 The message of `Error` is `text-zl-danger`. `none` and `ghost` didn't change.
 
-[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.26.1...HEAD
+[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.26.2...HEAD
+[3.26.2]: https://github.com/alexandregme/zljs/compare/v3.26.1...v3.26.2
 [3.26.1]: https://github.com/alexandregme/zljs/compare/v3.26.0...v3.26.1
 [3.26.0]: https://github.com/alexandregme/zljs/compare/v3.25.0...v3.26.0
 [3.25.0]: https://github.com/alexandregme/zljs/compare/v3.24.1...v3.25.0
