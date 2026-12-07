@@ -165,7 +165,7 @@ describe("<Link /> - Styles", () => {
 
     expect(link).toHaveClass(
       "flex-col",
-      "min-h-14",
+      "min-h-16",
       "pb-[calc(0.25rem+env(safe-area-inset-bottom))]",
       "focus-visible:outline-2",
       "focus-visible:-outline-offset-2",

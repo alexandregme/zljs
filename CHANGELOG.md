@@ -8,6 +8,10 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+### Changed
+
+- The collapse row of `Sidebar` and a `Link` with `variant="tab"`, the tabs of `BottomNav`, are 64px tall, up from 56px for the row and 62px for a tab. On a wide screen that shows both, the line over the collapse button meets the line over `BottomNav`. `BottomNav` grows 2px
+
 ## [3.26.0] - 2026-12-06
 
 ### Added

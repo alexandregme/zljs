@@ -12,10 +12,10 @@ export const link = tv({
       // A row of a menu. The translucent backgrounds work on a light or a dark surface.
       nav: "flex h-10 items-center gap-2 overflow-hidden rounded-md px-3 whitespace-nowrap transition-colors",
       // A tab of a bar at the bottom of the screen: the icon over the label, at
-      // least 56px tall. The safe area of a phone is inside the link, so the
+      // least 64px tall. The safe area of a phone is inside the link, so the
       // strip under the tabs takes the tap too. The outline is drawn inside,
       // because the tabs touch each other and the bottom of the screen.
-      tab: "group flex min-h-14 flex-col items-center justify-center gap-0.5 px-2 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))] transition-colors focus-visible:-outline-offset-2",
+      tab: "group flex min-h-16 flex-col items-center justify-center gap-0.5 px-2 pt-1 pb-[calc(0.25rem+env(safe-area-inset-bottom))] transition-colors focus-visible:-outline-offset-2",
     },
     active: {
       true: "",
