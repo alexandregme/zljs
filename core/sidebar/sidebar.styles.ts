@@ -49,6 +49,8 @@ export const userInfo = tv({
   base: "flex flex-col min-w-0 text-zl-text [&>*]:truncate [&>*:last-child]:text-xs [&>*:last-child]:text-zl-muted",
 });
 
+// As tall as a `BottomNav` tab, 4rem under its line, so the two lines meet
+// at the bottom of a page that shows both.
 export const toggleButton = tv({
-  base: "shrink-0 h-14 grid p-2 [&>button]:justify-start [&>button]:px-3 [&>button]:overflow-hidden [&>button]:whitespace-nowrap",
+  base: "shrink-0 h-16 grid p-2 [&>button]:justify-start [&>button]:px-3 [&>button]:overflow-hidden [&>button]:whitespace-nowrap",
 });
