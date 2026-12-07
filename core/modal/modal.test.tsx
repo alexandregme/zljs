@@ -44,6 +44,11 @@ describe("<Modal /> - Custom Props", () => {
     );
 
     expect(screen.getByText("Modal content")).toBeInTheDocument();
+    // A keyboard user reaches the body to scroll a text with no control in it.
+    expect(screen.getByText("Modal content").parentElement).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
   });
 
   it("calls onClose when escape key is pressed", () => {
@@ -113,5 +118,24 @@ describe("<Modal /> - Styles", () => {
 
     expect(dialog).toHaveClass("bg-zl-surface");
     expect(title).toHaveClass("text-zl-text");
+  });
+
+  it("renders <Modal /> with only its body scrolling, under the title and the close button", () => {
+    render(
+      <Modal open onClose={() => {}} title="Test Modal">
+        <p>Modal content</p>
+      </Modal>,
+    );
+    const dialog = screen.getByRole("dialog", { name: "Test Modal" });
+    const body = screen.getByText("Modal content").parentElement;
+
+    expect(dialog).toHaveClass("flex", "flex-col", "overflow-hidden");
+    expect(body).toHaveClass(
+      "min-h-0",
+      "overflow-y-auto",
+      "focus-visible:outline-2",
+    );
+    expect(dialog).not.toHaveClass("overflow-y-auto");
+    expect(body).not.toHaveClass("focus:outline-none");
   });
 });

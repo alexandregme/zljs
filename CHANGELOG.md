@@ -8,6 +8,10 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+### Fixed
+
+- The title and the close button of `Modal` stay on screen when its content is taller than the screen: only the body scrolls, so the user still knows what the modal is about and can close it. The body takes the keyboard focus, so a text with no control in it can be scrolled too
+
 ## [3.26.1] - 2026-12-07
 
 ### Changed

@@ -6,8 +6,10 @@ export const overlay = tv({
   base: "fixed inset-0 z-50 bg-black/50",
 });
 
+// A column where only the body scrolls: the title and the close button stay
+// on screen, so the user always knows what the modal is and can close it.
 export const content = tv({
-  base: "fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 rounded-lg shadow-lg p-6 text-zl-text w-full focus:outline-none max-h-[90vh] overflow-y-auto",
+  base: "fixed top-1/2 left-1/2 z-50 -translate-x-1/2 -translate-y-1/2 flex flex-col rounded-lg shadow-lg p-6 text-zl-text w-full focus:outline-none max-h-[90vh] overflow-hidden",
   variants: {
     size: {
       xs: "max-w-xs",
@@ -40,7 +42,7 @@ export const content = tv({
 });
 
 export const header = tv({
-  base: "flex items-start justify-between",
+  base: "shrink-0 flex items-start justify-between",
 });
 
 export const title = tv({
@@ -63,9 +65,11 @@ export const title = tv({
 });
 
 export const description = tv({
-  base: "text-sm text-zl-text-soft mt-2",
+  base: "shrink-0 text-sm text-zl-text-soft mt-2",
 });
 
+// It reaches the sides and the bottom of the modal, with the padding inside it,
+// so the scroll runs to the edge and doesn't cut the focus outline of a field.
 export const body = tv({
-  base: "mt-4",
+  base: "min-h-0 overflow-y-auto -mx-6 -mb-6 mt-3 px-6 pt-1 pb-6 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-zl-primary",
 });
