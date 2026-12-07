@@ -56,7 +56,12 @@ export const Modal = ({
               {description}
             </Dialog.Description>
           )}
-          {children && <div className={bodyClass}>{children}</div>}
+          {/* Focusable, so a keyboard user can scroll a text with no control in it. */}
+          {children && (
+            <div className={bodyClass} tabIndex={0}>
+              {children}
+            </div>
+          )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>

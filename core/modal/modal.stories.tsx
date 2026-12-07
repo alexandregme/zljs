@@ -53,6 +53,47 @@ export const WithContent: Story = {
   },
 };
 
+const CLAUSES = Array.from(
+  { length: 30 },
+  (_, index) =>
+    `Clause ${index + 1}. A long text that doesn't fit on the screen, so the body of the modal scrolls.`,
+);
+
+export const LongContent: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "A body taller than the screen scrolls on its own: the title and the close button stay at the top, so the user still knows what the modal is about and can close it.",
+      },
+    },
+  },
+  args: {
+    open: true,
+    onClose: () => {},
+    title: "Terms of use",
+    children: CLAUSES.map((clause) => <p key={clause}>{clause}</p>),
+  },
+  play: async () => {
+    const page = within(document.body);
+    const dialog = await page.findByRole("dialog", { name: "Terms of use" });
+    const heading = page.getByRole("heading", { name: "Terms of use" });
+    const close = page.getByRole("button", { name: "Close" });
+    const body = page.getByText(/^Clause 1\./).parentElement as HTMLElement;
+
+    body.scrollTop = body.scrollHeight;
+    const dialogTop = dialog.getBoundingClientRect().top;
+
+    await expect(body.scrollTop).toBeGreaterThan(0);
+    await expect(heading.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      dialogTop,
+    );
+    await expect(close.getBoundingClientRect().top).toBeGreaterThanOrEqual(
+      dialogTop,
+    );
+  },
+};
+
 const SIZES: ModalSize[] = ["xs", "sm", "md", "lg", "xl", "full"];
 
 interface SizeButtonProps {
