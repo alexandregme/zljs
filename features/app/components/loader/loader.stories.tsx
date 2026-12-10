@@ -58,7 +58,7 @@ export const States: Story = {
     docs: {
       description: {
         story:
-          "`label` has no visual effect: it is the name screen readers announce for the status. Pass it when the app isn't in English, because the default is `Loading`. The spinner uses the `primary` color, which holds 3:1 over the overlay on a light page. An app that changes `primary`, or has a dark page, checks its own contrast.",
+          "`label` shows under the spinner and is the name screen readers announce for the status. Without it, nothing shows and the name is `Loading`. The spinner uses the `primary` color, which holds 3:1 over the overlay on a light page, and the `label` the color of the text, which holds 4.5:1. An app that changes `primary`, or has a dark page, checks its own contrast.",
       },
     },
   },
@@ -80,5 +80,8 @@ export const States: Story = {
     await expect(overlay.width).toBe(window.innerWidth);
     await expect(overlay.height).toBe(window.innerHeight);
     await expect(textContrast(status)).toBeGreaterThanOrEqual(3);
+    await expect(
+      textContrast(canvas.getByText("Carregando dados")),
+    ).toBeGreaterThanOrEqual(4.5);
   },
 };
