@@ -37,11 +37,36 @@ describe("<Loader />", () => {
     expect(screen.getByLabelText("Loading")).toBeInTheDocument();
   });
 
+  it("shows no text without a label", () => {
+    useAppStore.getState().startFetching();
+
+    render(<Loader />);
+
+    expect(screen.queryByText("Loading")).not.toBeInTheDocument();
+  });
+
   it("accepts custom label", () => {
     useAppStore.getState().startFetching();
 
     render(<Loader label="Carregando" />);
 
     expect(screen.getByLabelText("Carregando")).toBeInTheDocument();
+  });
+
+  it("shows no text with an empty label", () => {
+    useAppStore.getState().startFetching();
+
+    render(<Loader label="  " />);
+
+    expect(screen.getByRole("status", { name: "Loading" })).toBeInTheDocument();
+    expect(screen.queryByTestId("text")).not.toBeInTheDocument();
+  });
+
+  it("shows the label under the spinner", () => {
+    useAppStore.getState().startFetching();
+
+    render(<Loader label="Carregando" />);
+
+    expect(screen.getByText("Carregando")).toBeInTheDocument();
   });
 });

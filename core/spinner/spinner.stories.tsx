@@ -64,20 +64,23 @@ export const States: Story = {
     docs: {
       description: {
         story:
-          "`label` has no visual effect: it is the name screen readers announce for the status. Pass it when the app isn't in English, because the default is `Loading`. The spinner has no color of its own and inherits it from around it, so whoever renders it on a dark surface sets a light text color there, and checks that the icon holds 3:1.",
+          "`label` has no visual effect: it is the name screen readers announce for the status. Pass it when the app isn't in English, because the default is `Loading`, which an empty `label` falls back to. Only the icon spins, in a box as big as the icon, even in a flex column that stretches its children. The spinner has no color of its own and inherits it from around it, so whoever renders it on a dark surface sets a light text color there, and checks that the icon holds 3:1.",
       },
     },
   },
   play: async ({ canvas }) => {
     const spinners = canvas.getAllByRole("status");
 
-    await expect(spinners).toHaveLength(2);
+    await expect(spinners).toHaveLength(3);
     for (const spinner of spinners) {
+      await expect(spinner.clientWidth).toBe(spinner.clientHeight);
       await expect(textContrast(spinner)).toBeGreaterThanOrEqual(3);
     }
   },
   render: () => (
-    <div className="flex flex-col items-start gap-4">
+    <div className="flex flex-col gap-4">
+      <Heading level={2}>In a flex column</Heading>
+      <Spinner />
       <Heading level={2}>label</Heading>
       <Spinner label="Carregando dados" />
       <Heading level={2}>On a dark surface</Heading>

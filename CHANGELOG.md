@@ -8,6 +8,15 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+### Changed
+
+- `label` on `Loader` shows under the spinner, in the color of the text, besides naming the status for screen readers. Without it, nothing shows and the name is still `Loading`
+
+### Fixed
+
+- `Spinner` spins in place in a flex column. The column stretched it as wide as the screen, and the icon circled the whole screen
+- An empty `label` on `Spinner` or `Loader`, or one of only spaces, falls back to `Loading`. The status had no name for screen readers
+
 ## [3.26.2] - 2026-12-07
 
 ### Fixed
