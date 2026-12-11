@@ -78,6 +78,14 @@ describe("<Icon /> - Custom Props", () => {
     expect(icon).toHaveClass("rotate-180");
   });
 
+  // 270 turns a quarter back, so going between 0 and 270 is a short turn.
+  it("renders <Icon /> turned a quarter back by rotate 270", () => {
+    render(<Icon name="ChevronRight" rotate={270} />);
+    const icon = screen.getByTestId("ChevronRight");
+
+    expect(icon).toHaveClass("-rotate-90");
+  });
+
   it("renders <Icon /> with aria-label", () => {
     render(<Icon name="SiWhatsapp" aria-label="WhatsApp" />);
     const icon = screen.getByRole("img", { name: "WhatsApp" });

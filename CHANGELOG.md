@@ -10,7 +10,7 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ### Added
 
-- `rotate` on `Icon`: `0`, `90` or `180` turns the icon clockwise, with a short transition, none for a user who asks for reduced motion. Turn an icon to show a state, such as a chevron that opens a section, instead of swapping it for another. The `IconRotation` type comes with it
+- `rotate` on `Icon`: `0`, `90`, `180` or `270` turns the icon clockwise, with a short transition, none for a user who asks for reduced motion; `270` turns a quarter back, so going between `0` and `270` is a short turn. Turn an icon to show a state, such as a chevron that opens a section, instead of swapping it for another. The `IconRotation` type comes with it
 
 ### Changed
 

@@ -11,6 +11,8 @@ export const icon = tv({
       0: "",
       90: "rotate-90",
       180: "rotate-180",
+      // A quarter back, not three forward: from 0 the turn stays short.
+      270: "-rotate-90",
     },
   },
   defaultVariants: {
