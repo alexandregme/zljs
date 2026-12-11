@@ -371,6 +371,12 @@ describe("<Button /> - Custom Props", () => {
     expect(button.lastChild).toBe(screen.getByTestId("ChevronRight"));
   });
 
+  it("renders <Button /> with its icon turned by iconRotate", () => {
+    render(<Button icon="ChevronLeft" iconRotate={180} aria-label="Expand" />);
+
+    expect(screen.getByTestId("ChevronLeft")).toHaveClass("rotate-180");
+  });
+
   it("renders <Button /> with disabled", () => {
     render(<Button disabled>Disabled</Button>);
     const button = screen.getByRole("button");

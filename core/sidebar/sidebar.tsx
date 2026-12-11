@@ -48,7 +48,6 @@ export const Sidebar = ({
 
   const initials = getInitials(user.name);
   const toggleLabel = collapsed ? expandLabel : collapseLabel;
-  const toggleIcon = collapsed ? "ChevronRight" : "ChevronLeft";
 
   const toggle = (): void => {
     setCollapsed(!collapsed);
@@ -150,7 +149,8 @@ export const Sidebar = ({
       <div className={toggleButton()}>
         <Button
           color="ghost"
-          icon={toggleIcon}
+          icon="ChevronLeft"
+          iconRotate={collapsed ? 180 : 0}
           aria-label={toggleLabel}
           onClick={toggle}
         >

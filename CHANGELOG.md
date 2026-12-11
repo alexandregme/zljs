@@ -11,10 +11,12 @@ A change that needs action in an app has a **Migration** note. When updating, re
 ### Added
 
 - `rotate` on `Icon`: `0`, `90`, `180` or `270` turns the icon clockwise, with a short transition, none for a user who asks for reduced motion; `270` turns a quarter back, so going between `0` and `270` is a short turn. Turn an icon to show a state, such as a chevron that opens a section, instead of swapping it for another. The `IconRotation` type comes with it
+- `iconRotate` on `Button`, passed to `rotate` of its `Icon`: a button that opens and closes something turns its icon instead of swapping it
 
 ### Changed
 
 - `Icon` sits in a box of its own that doesn't shrink (`inline-flex`, `shrink-0`): in a flex row it keeps its size, and what is around it doesn't move when it changes or turns
+- The collapse button of `Sidebar` turns one `ChevronLeft` when it collapses, instead of swapping it for `ChevronRight`
 
 ### Fixed
 
