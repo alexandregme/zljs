@@ -11,6 +11,7 @@ export const Button = ({
   fullWidth = false,
   icon,
   iconPosition = "left",
+  iconRotate = 0,
   disabled = false,
   "aria-label": ariaLabel,
   "aria-expanded": ariaExpanded,
@@ -25,7 +26,7 @@ export const Button = ({
       return children;
     }
 
-    const iconElement = <Icon name={icon} size={size} />;
+    const iconElement = <Icon name={icon} size={size} rotate={iconRotate} />;
 
     if (isIconOnly) {
       return iconElement;

@@ -289,6 +289,19 @@ describe("<Sidebar /> - Custom Props", () => {
     ).toBeInTheDocument();
   });
 
+  // One chevron that turns, instead of two icons swapped.
+  it("turns the chevron of <Sidebar /> when it collapses and back when it expands", () => {
+    render(<Sidebar {...REQUIRED_PROPS} />);
+    const chevron = (): HTMLElement => screen.getByTestId("ChevronLeft");
+
+    expect(chevron()).not.toHaveClass("rotate-180");
+
+    fireEvent.click(screen.getByRole("button", { name: COLLAPSE_LABEL }));
+
+    expect(chevron()).toHaveClass("rotate-180");
+    expect(screen.queryByTestId("ChevronRight")).not.toBeInTheDocument();
+  });
+
   it("shares the app with the values of share when the share button of <Sidebar /> is clicked", async () => {
     const share = stubShare();
     render(

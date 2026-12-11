@@ -64,6 +64,28 @@ describe("<Icon /> - Custom Props", () => {
     expect(icon.querySelector("svg")).toHaveAttribute("width", "32");
   });
 
+  it("renders <Icon /> turned by rotate", () => {
+    render(<Icon name="ChevronRight" rotate={90} />);
+    const icon = screen.getByTestId("ChevronRight");
+
+    expect(icon).toHaveClass("rotate-90");
+  });
+
+  it("renders <Icon /> turned upside down by rotate 180", () => {
+    render(<Icon name="ChevronRight" rotate={180} />);
+    const icon = screen.getByTestId("ChevronRight");
+
+    expect(icon).toHaveClass("rotate-180");
+  });
+
+  // 270 turns a quarter back, so going between 0 and 270 is a short turn.
+  it("renders <Icon /> turned a quarter back by rotate 270", () => {
+    render(<Icon name="ChevronRight" rotate={270} />);
+    const icon = screen.getByTestId("ChevronRight");
+
+    expect(icon).toHaveClass("-rotate-90");
+  });
+
   it("renders <Icon /> with aria-label", () => {
     render(<Icon name="SiWhatsapp" aria-label="WhatsApp" />);
     const icon = screen.getByRole("img", { name: "WhatsApp" });
@@ -77,7 +99,27 @@ describe("<Icon /> - Styles", () => {
     render(<Icon name="X" />);
     const icon = screen.getByTestId("X");
 
-    expect(icon).not.toHaveAttribute("class");
+    expect(icon.className).not.toMatch(/text-/);
+  });
+
+  // A box of its own: in a flex row the icon never shrinks, and nothing
+  // around it moves when it changes.
+  it("renders <Icon /> in a box that doesn't shrink", () => {
+    render(<Icon name="X" />);
+    const icon = screen.getByTestId("X");
+
+    expect(icon).toHaveClass("inline-flex", "shrink-0");
+  });
+
+  it("renders <Icon /> unturned by default, ready to turn smoothly", () => {
+    render(<Icon name="ChevronRight" />);
+    const icon = screen.getByTestId("ChevronRight");
+
+    expect(icon.className).not.toMatch(/rotate-/);
+    expect(icon).toHaveClass(
+      "transition-transform",
+      "motion-reduce:transition-none",
+    );
   });
 
   it("renders <Icon /> with color warning", () => {
@@ -91,6 +133,6 @@ describe("<Icon /> - Styles", () => {
     render(<Icon name="X" color="none" />);
     const icon = screen.getByTestId("X");
 
-    expect(icon).not.toHaveAttribute("class");
+    expect(icon.className).not.toMatch(/text-/);
   });
 });

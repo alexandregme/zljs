@@ -213,7 +213,7 @@ export const Icons: Story = {
     docs: {
       description: {
         story:
-          '`icon` takes any `Icon` name and sits on the left by default. `iconPosition="right"` moves it after the text. Without `children`, the button becomes icon-only.',
+          '`icon` takes any `Icon` name and sits on the left by default. `iconPosition="right"` moves it after the text. Without `children`, the button becomes icon-only. `iconRotate` turns the icon by `90`, `180` or `270`, as `rotate` of `Icon` does: a button that opens and closes something turns its icon instead of swapping it.',
       },
     },
   },
@@ -223,6 +223,9 @@ export const Icons: Story = {
       <Button icon="Plus">Add Item</Button>
       <Button icon="ChevronRight" iconPosition="right">
         Next
+      </Button>
+      <Button icon="ChevronLeft" iconRotate={180} color="ghost">
+        Expand
       </Button>
     </div>
   ),
