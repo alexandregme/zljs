@@ -114,6 +114,29 @@ export const Sizes: Story = {
   ),
 };
 
+export const Rotations: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`rotate` turns the icon clockwise by `0` (the default), `90` or `180` degrees, with a short transition, none for a user who asks for reduced motion. Turn an icon to show a state, such as a chevron that opens a section, instead of swapping it for another.",
+      },
+    },
+  },
+  render: () => (
+    <div className="flex gap-4 items-center">
+      {([0, 90, 180] as const).map((rotate) => (
+        <div key={rotate} className="flex flex-col items-center gap-1">
+          <Icon name="ChevronRight" size="lg" rotate={rotate} />
+          <Text as="span" variant="caption">
+            {rotate}
+          </Text>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 export const Colors: Story = {
   parameters: {
     docs: {

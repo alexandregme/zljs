@@ -7,6 +7,7 @@ export const Icon = ({
   name,
   size = "md",
   color,
+  rotate = 0,
   "aria-label": ariaLabel,
 }: IconProps) => {
   const isBrand = name.startsWith("Si");
@@ -19,7 +20,7 @@ export const Icon = ({
   return (
     <span
       data-testid={name}
-      className={icon({ color })}
+      className={icon({ color, rotate })}
       role={ariaLabel ? "img" : undefined}
       aria-label={ariaLabel}
     >
