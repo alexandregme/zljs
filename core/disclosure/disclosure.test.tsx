@@ -56,6 +56,27 @@ describe("<Disclosure /> - Styles", () => {
     expect(summary).not.toHaveClass("focus:outline-none");
   });
 
+  // The native marker swaps a narrow glyph for a wider one when it opens,
+  // and the summary jumped sideways on every click.
+  it("renders <Disclosure /> with its own chevron instead of the native marker", () => {
+    render(<Disclosure summary={SUMMARY}>{CONTENT}</Disclosure>);
+    const summary = screen.getByTestId("disclosure-summary");
+    const marker = screen.getByTestId("disclosure-marker");
+
+    expect(summary).toHaveClass(
+      "list-none",
+      "[&::-webkit-details-marker]:hidden",
+    );
+    expect(summary).toContainElement(marker);
+    expect(marker).toContainElement(screen.getByTestId("ChevronRight"));
+    expect(marker).toHaveAttribute("aria-hidden", "true");
+    // Only its own details turns it: a Disclosure inside an open one stays put.
+    expect(marker).toHaveClass(
+      "shrink-0",
+      "[details[open]>summary>&]:rotate-90",
+    );
+  });
+
   it("renders <Disclosure /> with variant outlined", () => {
     render(
       <Disclosure summary={SUMMARY} variant="outlined">

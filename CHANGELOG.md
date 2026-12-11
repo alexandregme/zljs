@@ -8,6 +8,10 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+### Fixed
+
+- `Disclosure` keeps its summary in place when it opens and closes. The native marker of `<details>` swapped a narrow triangle for a wider one, and the summary jumped sideways on every click; a chevron of the same size now turns instead
+
 ## [3.27.0] - 2026-12-10
 
 ### Changed
