@@ -8,6 +8,8 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+## [3.28.0] - 2026-12-11
+
 ### Added
 
 - `rotate` on `Icon`: `0`, `90`, `180` or `270` turns the icon clockwise, with a short transition, none for a user who asks for reduced motion; `270` turns a quarter back, so going between `0` and `270` is a short turn. Turn an icon to show a state, such as a chevron that opens a section, instead of swapping it for another. The `IconRotation` type comes with it
@@ -761,7 +763,8 @@ Replace the shade with the class of the `color` being tested, for example `/(^|\
 
 The message of `Error` is `text-zl-danger`. `none` and `ghost` didn't change.
 
-[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.27.0...HEAD
+[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.28.0...HEAD
+[3.28.0]: https://github.com/alexandregme/zljs/compare/v3.27.0...v3.28.0
 [3.27.0]: https://github.com/alexandregme/zljs/compare/v3.26.2...v3.27.0
 [3.26.2]: https://github.com/alexandregme/zljs/compare/v3.26.1...v3.26.2
 [3.26.1]: https://github.com/alexandregme/zljs/compare/v3.26.0...v3.26.1
