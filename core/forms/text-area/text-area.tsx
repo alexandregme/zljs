@@ -17,15 +17,22 @@ export const TextArea = ({
   onChange,
   onBlur,
   onKeyDown,
+  "aria-invalid": ariaInvalidProp,
+  "aria-describedby": ariaDescribedByProp,
   ref,
 }: TextAreaProps) => {
   const id = useId();
   const errorId = `${id}-error`;
+  const ariaInvalid = error ? true : ariaInvalidProp;
+  const describedBy = error ? errorId : ariaDescribedByProp;
+  const wrapperClass = wrapper();
+  const labelClass = label();
+  const textareaClass = textarea();
 
   return (
-    <div className={wrapper()}>
+    <div className={wrapperClass}>
       {labelText && (
-        <label htmlFor={id} className={label()}>
+        <label htmlFor={id} className={labelClass}>
           {labelText}
         </label>
       )}
@@ -43,9 +50,9 @@ export const TextArea = ({
         onBlur={onBlur}
         onKeyDown={onKeyDown}
         aria-label={ariaLabel}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={error ? errorId : undefined}
-        className={textarea()}
+        aria-invalid={ariaInvalid}
+        aria-describedby={describedBy}
+        className={textareaClass}
       />
       {error && <Error id={errorId} message={error} />}
     </div>

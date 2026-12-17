@@ -8,6 +8,16 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+### Added
+
+- `aria-invalid` and `aria-describedby` on `TextArea`, for a caller that shows its own texts under the field: the first marks it invalid, with a red border, and the second links those texts to it
+- `FormTextArea`, in `/rhf`: a `TextArea` registered in the form, which shows the line under the field: the error of the schema at the left and, with `maxLength`, a count such as `12/200` at the right, read with the field by a screen reader, counting from the default values. Give the schema the same limit, such as `z.string().max(200, "...")`: the user can still type past it, and when the form checks the field the schema's message shows, the count and the border turn red, and the form doesn't send
+- `mode` on `FormProvider`, passed to `useForm`: when the fields are checked, `"onSubmit"` by default. With `mode="onChange"` an error, such as a text past its limit, shows as the user types
+
+### Changed
+
+- The border of `TextArea` turns red with an `error`
+
 ## [3.28.0] - 2026-12-11
 
 ### Added

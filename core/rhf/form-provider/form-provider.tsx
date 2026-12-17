@@ -10,10 +10,12 @@ export const FormProvider = <T extends FieldValues>({
   onSubmit,
   defaultValues,
   resolver,
+  mode,
 }: FormProviderProps<T>) => {
   const methods = useForm<T>({
     defaultValues,
     resolver,
+    mode,
   });
 
   return (

@@ -1,5 +1,8 @@
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import "@testing-library/jest-dom";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { FormInput } from "@zljs/rhf";
 import { FormProvider } from "./form-provider";
 
 describe("<FormProvider /> - Default Props", () => {
@@ -57,5 +60,23 @@ describe("<FormProvider /> - Custom Props", () => {
         expect.anything(),
       );
     });
+  });
+
+  it("checks the fields on each key with mode onChange", async () => {
+    render(
+      <FormProvider
+        onSubmit={() => {}}
+        mode="onChange"
+        resolver={zodResolver(
+          z.object({ name: z.string().min(3, "Too short") }),
+        )}
+      >
+        <FormInput name="name" label="Name" />
+      </FormProvider>,
+    );
+
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Jo" } });
+
+    expect(await screen.findByRole("alert")).toHaveTextContent("Too short");
   });
 });
