@@ -8,6 +8,8 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+## [3.29.0] - 2026-12-17
+
 ### Added
 
 - `aria-invalid` and `aria-describedby` on `TextArea`, for a caller that shows its own texts under the field: the first marks it invalid, with a red border, and the second links those texts to it
@@ -773,7 +775,8 @@ Replace the shade with the class of the `color` being tested, for example `/(^|\
 
 The message of `Error` is `text-zl-danger`. `none` and `ghost` didn't change.
 
-[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.28.0...HEAD
+[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.29.0...HEAD
+[3.29.0]: https://github.com/alexandregme/zljs/compare/v3.28.0...v3.29.0
 [3.28.0]: https://github.com/alexandregme/zljs/compare/v3.27.0...v3.28.0
 [3.27.0]: https://github.com/alexandregme/zljs/compare/v3.26.2...v3.27.0
 [3.26.2]: https://github.com/alexandregme/zljs/compare/v3.26.1...v3.26.2
