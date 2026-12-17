@@ -71,6 +71,20 @@ describe("<TextArea /> - Custom Props", () => {
     expect(ref.current).toBe(textarea);
   });
 
+  it("renders <TextArea /> invalid and described by texts the caller shows", () => {
+    render(
+      <>
+        <TextArea label={LABEL} aria-invalid aria-describedby="idea-count" />
+        <span id="idea-count">12/10</span>
+      </>,
+    );
+    const textarea = screen.getByRole("textbox");
+
+    expect(textarea).toHaveAttribute("aria-invalid", "true");
+    expect(textarea).toHaveAccessibleDescription("12/10");
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+  });
+
   it("renders <TextArea /> disabled", () => {
     render(<TextArea label={LABEL} disabled />);
     const textarea = screen.getByRole("textbox");
@@ -120,5 +134,14 @@ describe("<TextArea /> - Styles", () => {
       "focus-visible:outline-zl-primary",
     );
     expect(textarea).not.toHaveClass("focus:outline-none");
+  });
+
+  it("renders the border of <TextArea /> in red while it is invalid", () => {
+    render(<TextArea label={LABEL} />);
+
+    expect(screen.getByRole("textbox")).toHaveClass(
+      "border-zl-border-strong",
+      "aria-invalid:border-zl-danger",
+    );
   });
 });

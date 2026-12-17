@@ -100,7 +100,7 @@ export const Errors: Story = {
     docs: {
       description: {
         story:
-          "`error` shows the message below the field, marks it as invalid and links the message to it, so a screen reader announces both.",
+          "`error` shows the message below the field, marks it as invalid and links the message to it, so a screen reader announces both. A caller that shows its own texts under the field passes `aria-invalid`, which turns the border red, and `aria-describedby` with their ids instead.",
       },
     },
   },

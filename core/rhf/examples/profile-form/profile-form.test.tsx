@@ -32,6 +32,20 @@ describe("<ProfileForm />", () => {
     expect(usernameInput).toHaveValue("newusername");
   });
 
+  it("shows the length error of the schema when the bio passes its limit", async () => {
+    render(<ProfileForm />);
+
+    fireEvent.change(screen.getByLabelText("Bio"), {
+      target: { value: "a".repeat(161) },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "Write at most 160 characters",
+    );
+    expect(screen.getByText("161/160")).toBeInTheDocument();
+  });
+
   it("submits form with valid data", async () => {
     const alertMock = vi.spyOn(window, "alert").mockImplementation(() => {});
     render(<ProfileForm />);
