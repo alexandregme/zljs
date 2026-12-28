@@ -8,6 +8,8 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+## [3.30.0] - 2026-12-28
+
 ### Removed
 
 - `SuggestFeatureButton`, with the types `SuggestFeatureButtonProps`, `FeatureQuestion`, `FeatureAnswer` and `FeatureSuggestion`, and the `suggest` prop of `Sidebar`, `TopNav` and `Navigation`, which no longer show the button. Asking the user for a feature is how one app works, not a piece every app shares, so it lives outside the library
@@ -781,7 +783,8 @@ Replace the shade with the class of the `color` being tested, for example `/(^|\
 
 The message of `Error` is `text-zl-danger`. `none` and `ghost` didn't change.
 
-[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.29.0...HEAD
+[Unreleased]: https://github.com/alexandregme/zljs/compare/v3.30.0...HEAD
+[3.30.0]: https://github.com/alexandregme/zljs/compare/v3.29.0...v3.30.0
 [3.29.0]: https://github.com/alexandregme/zljs/compare/v3.28.0...v3.29.0
 [3.28.0]: https://github.com/alexandregme/zljs/compare/v3.27.0...v3.28.0
 [3.27.0]: https://github.com/alexandregme/zljs/compare/v3.26.2...v3.27.0
