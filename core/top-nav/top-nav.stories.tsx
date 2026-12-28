@@ -134,7 +134,7 @@ export const Accounts: Story = {
     docs: {
       description: {
         story:
-          "The account button opens two rows. The first has what the user can do with the app, one per line: the links of the app, which are the share button, the install button where the browser can install the app, and the suggest button, then, under a line, the theme buttons. The second has the name and the email of `user`, with the logout button beside them. A long name or email is cut with an ellipsis. Only one of the two panels is open at a time. The logout button is a `SignOutButton`: a tap opens a modal that asks first, and `onLogout` is called when the user confirms. When it returns a promise that rejects, an error toast shows, so the app needs a `Toaster`. This story opens the account, so axe checks it.",
+          "The account button opens two rows. The first has what the user can do with the app, one per line: the links of the app, which are the share button and the install button where the browser can install the app, then, under a line, the theme buttons. The second has the name and the email of `user`, with the logout button beside them. A long name or email is cut with an ellipsis. Only one of the two panels is open at a time. The logout button is a `SignOutButton`: a tap opens a modal that asks first, and `onLogout` is called when the user confirms. When it returns a promise that rejects, an error toast shows, so the app needs a `Toaster`. This story opens the account, so axe checks it.",
       },
     },
   },
@@ -244,7 +244,7 @@ export const Installs: Story = {
     docs: {
       description: {
         story:
-          "On a phone, the account panel gets an install button on its own line, after the share button and over the suggest button: it puts the app on the home screen, to open like an installed app. It only shows when the browser can do it. Where the browser offers the install, as Chrome on Android does for an app with a web app manifest, a tap shows the install dialog of the browser. On an iPhone, which has no dialog, a tap opens a modal with the steps. Opened from the home screen, or in a browser that can't install, there is no button. `install` takes its texts: `label`, `instructionsTitle` and `instructions`, all with English defaults. This story sends the offer a browser sends and opens the account, so axe checks the button.",
+          "On a phone, the account panel gets an install button on its own line, after the share button: it puts the app on the home screen, to open like an installed app. It only shows when the browser can do it. Where the browser offers the install, as Chrome on Android does for an app with a web app manifest, a tap shows the install dialog of the browser. On an iPhone, which has no dialog, a tap opens a modal with the steps. Opened from the home screen, or in a browser that can't install, there is no button. `install` takes its texts: `label`, `instructionsTitle` and `instructions`, all with English defaults. This story sends the offer a browser sends and opens the account, so axe checks the button.",
       },
     },
   },
@@ -269,44 +269,12 @@ export const Installs: Story = {
   },
 };
 
-export const Suggests: Story = {
-  parameters: {
-    docs: {
-      description: {
-        story:
-          "The last link of the app in the account panel is a button that asks the user for a feature, over the line that sets the theme buttons apart. It is a `SuggestFeatureButton`: it opens a modal with a field for the idea, then each round of questions `onNext` returns, each answered by picking one of its options. The button is always shown. `suggest` takes its texts, all with English defaults, and `onNext`: without it the idea is sent nowhere, so pass it to receive the suggestion. This story opens the account and the modal, so axe checks it.",
-      },
-    },
-  },
-  args: {
-    ...requiredProps,
-    suggest: {
-      label: "Sugerir funcionalidade",
-      onNext: () => Promise.resolve([]),
-    },
-  },
-  play: async ({ canvas, canvasElement, userEvent }) => {
-    await userEvent.click(canvas.getByRole("button", { name: "Account" }));
-    await expectControlsToHoldContrast(canvasElement);
-
-    await userEvent.click(
-      canvas.getByRole("button", { name: "Sugerir funcionalidade" }),
-    );
-
-    await expect(
-      await within(document.body).findByRole("dialog", {
-        name: "Sugerir funcionalidade",
-      }),
-    ).toBeVisible();
-  },
-};
-
 export const Themes: Story = {
   parameters: {
     docs: {
       description: {
         story:
-          "The account panel has the theme buttons on their own line, under the suggest button. They are a `ThemeToggle`: the system, the default, which follows the device, then light and dark, with the one in use marked. The choice is kept in the browser. The bar itself follows the theme: a white surface in the light one and a dark surface in the dark one. `theme` takes their texts, `label`, `systemLabel`, `lightLabel` and `darkLabel`, all with English defaults. This story opens the account, chooses the dark theme, checks the contrast of the controls in it and goes back to the system.",
+          "The account panel has the theme buttons on their own line, under the links of the app. They are a `ThemeToggle`: the system, the default, which follows the device, then light and dark, with the one in use marked. The choice is kept in the browser. The bar itself follows the theme: a white surface in the light one and a dark surface in the dark one. `theme` takes their texts, `label`, `systemLabel`, `lightLabel` and `darkLabel`, all with English defaults. This story opens the account, chooses the dark theme, checks the contrast of the controls in it and goes back to the system.",
       },
     },
   },

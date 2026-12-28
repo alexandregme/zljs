@@ -74,7 +74,6 @@ describe("<Navigation /> - Custom Props", () => {
         homeHref="/start"
         homeLabel="Enterprise"
         navLabel="Menu principal"
-        suggest={{ label: "Sugerir", onNext: () => Promise.resolve([]) }}
         theme={{ label: "Tema" }}
         share={{ label: "Compartilhar app" }}
         logout={{ label: "Sair" }}
@@ -95,7 +94,6 @@ describe("<Navigation /> - Custom Props", () => {
     expect(
       screen.getByRole("navigation", { name: "Menu principal" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Sugerir" })).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Tema: System" }),
     ).toBeInTheDocument();
@@ -116,7 +114,6 @@ describe("<Navigation /> - Custom Props", () => {
         navLabel="Menu principal"
         menuLabel="Abrir menu"
         accountLabel="Conta"
-        suggest={{ label: "Sugerir", onNext: () => Promise.resolve([]) }}
         theme={{ label: "Tema" }}
         share={{ label: "Compartilhar app" }}
         install={{ label: "Instalar app" }}
@@ -145,7 +142,6 @@ describe("<Navigation /> - Custom Props", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Conta" }));
 
-    expect(screen.getByRole("button", { name: "Sugerir" })).toBeInTheDocument();
     expect(screen.getByRole("group", { name: "Tema" })).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Compartilhar app" }),

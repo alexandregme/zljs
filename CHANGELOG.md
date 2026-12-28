@@ -8,6 +8,12 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+### Removed
+
+- `SuggestFeatureButton`, with the types `SuggestFeatureButtonProps`, `FeatureQuestion`, `FeatureAnswer` and `FeatureSuggestion`, and the `suggest` prop of `Sidebar`, `TopNav` and `Navigation`, which no longer show the button. Asking the user for a feature is how one app works, not a piece every app shares, so it lives outside the library
+
+  **Migration:** remove `suggest` from `Sidebar`, `TopNav` and `Navigation`, and any import of `SuggestFeatureButton` or its types. An app that wants the button renders its own
+
 ## [3.29.0] - 2026-12-17
 
 ### Added

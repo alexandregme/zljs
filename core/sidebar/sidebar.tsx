@@ -2,7 +2,6 @@ import { useState } from "react";
 import type { SidebarProps } from "./sidebar.interface";
 import { ThemeToggle } from "../../features/app/components/theme-toggle";
 import { ShareAppButton } from "../../features/app/components/share-app-button";
-import { SuggestFeatureButton } from "../../features/app/components/suggest-feature-button";
 import { SignOutButton } from "../../features/auth/components/sign-out";
 import { Icon } from "../icon";
 import { Button } from "../button";
@@ -38,7 +37,6 @@ export const Sidebar = ({
   homeHref = "/",
   homeLabel,
   navLabel = "Main navigation",
-  suggest = {},
   theme = {},
   share = {},
   logout = {},
@@ -107,7 +105,6 @@ export const Sidebar = ({
           copiedMessage={share.copiedMessage}
           errorMessage={share.errorMessage}
         />
-        <SuggestFeatureButton {...suggest} iconOnly={collapsed} />
       </div>
 
       <div className={actions()}>
