@@ -100,9 +100,15 @@ const finishTransitions = (element: Element) => {
 export const textContrast = (element: Element) =>
   contrast(toRgba(getComputedStyle(element).color), backgroundOf(element));
 
+// A class name can carry both escaped, as in Tailwind's
+// `[&_option:hover]:bg-…`, which is `.\[\&_option\:hover\]\:bg-…` in the
+// stylesheet: only the ones with no backslash before them belong to the
+// selector, and changing the others leaves a selector that isn't valid.
+const HOVER = /(?<!\\):hover/g;
+const NESTING = /(?<!\\)&/g;
+
 const matchesHover = (selector: string, element: Element) =>
-  selector.includes(":hover") &&
-  element.matches(selector.replace(/:hover/g, ""));
+  selector.search(HOVER) !== -1 && element.matches(selector.replace(HOVER, ""));
 
 // Tailwind nests hover under @media (hover: hover), so the declarations can sit in a nested rule with no selector of its own.
 const hoverStyles = (
@@ -112,7 +118,7 @@ const hoverStyles = (
 ): CSSStyleDeclaration[] =>
   Array.from(rules).flatMap((rule) => {
     if (rule instanceof CSSStyleRule) {
-      const selector = rule.selectorText.replace(/&/g, parent);
+      const selector = rule.selectorText.replace(NESTING, parent);
       const own = matchesHover(selector, element) ? [rule.style] : [];
 
       return [...own, ...hoverStyles(rule.cssRules, element, selector)];
