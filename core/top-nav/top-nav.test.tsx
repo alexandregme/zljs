@@ -119,10 +119,6 @@ describe("<TopNav /> - Custom Props", () => {
         navLabel="Menu principal"
         menuLabel="Abrir menu"
         accountLabel="Conta"
-        suggest={{
-          label: "Sugerir funcionalidade",
-          onNext: () => Promise.resolve([]),
-        }}
         share={{ label: "Compartilhar app" }}
         logout={{
           label: "Sair",
@@ -148,38 +144,23 @@ describe("<TopNav /> - Custom Props", () => {
     ).not.toHaveAttribute("aria-current");
 
     openAccount("Conta");
-    const suggest = screen.getByRole("button", {
-      name: "Sugerir funcionalidade",
-    });
-
     const share = screen.getByRole("button", { name: "Compartilhar app" });
     const theme = screen.getByRole("group", { name: "Theme" });
 
     // The links of the app, then the theme in a block of its own.
-    expect(suggest).toHaveTextContent("Sugerir funcionalidade");
     expect(share).toHaveTextContent("Compartilhar app");
     expect(
-      share.compareDocumentPosition(suggest) & Node.DOCUMENT_POSITION_FOLLOWING,
+      share.compareDocumentPosition(theme) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
-    expect(
-      suggest.compareDocumentPosition(theme) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
-    expect(share.parentElement).toBe(suggest.parentElement);
     expect(share.parentElement).not.toContainElement(theme);
-
-    fireEvent.click(suggest);
-    fireEvent.pointerDown(
-      within(
-        screen.getByRole("dialog", { name: "Sugerir funcionalidade" }),
-      ).getByRole("textbox"),
-    );
-
-    expect(screen.getByText("Alexandre Mendes")).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: "Close" }));
 
     fireEvent.click(screen.getByRole("button", { name: "Sair" }));
     const dialog = screen.getByRole("dialog", { name: "Sair da conta?" });
+    fireEvent.pointerDown(
+      within(dialog).getByRole("button", { name: "Sair agora" }),
+    );
+
+    expect(screen.getByText("Alexandre Mendes")).toBeInTheDocument();
 
     expect(
       within(dialog).getByRole("button", { name: "Sair agora" }),
@@ -294,9 +275,6 @@ describe("<TopNav /> - Custom Props", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("navigation")).not.toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Suggest a feature" }),
-    ).toHaveTextContent("Suggest a feature");
-    expect(
       screen.queryByRole("button", { name: "Install app" }),
     ).not.toBeInTheDocument();
 
@@ -410,11 +388,6 @@ describe("<TopNav /> - Custom Props", () => {
       install.compareDocumentPosition(user) & Node.DOCUMENT_POSITION_FOLLOWING,
     ).toBeTruthy();
     expect(install.parentElement).toBe(share.parentElement);
-    expect(
-      install.compareDocumentPosition(
-        screen.getByRole("button", { name: "Suggest a feature" }),
-      ) & Node.DOCUMENT_POSITION_FOLLOWING,
-    ).toBeTruthy();
     expect(install.parentElement).not.toContainElement(user);
     expect(install.parentElement).not.toContainElement(logout);
 

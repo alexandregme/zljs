@@ -1,7 +1,6 @@
 import type { InstallAppButtonProps } from "../../features/app/components/install-app-button";
 import type { ThemeToggleProps } from "../../features/app/components/theme-toggle";
 import type { ShareAppButtonProps } from "../../features/app/components/share-app-button";
-import type { SuggestFeatureButtonProps } from "../../features/app/components/suggest-feature-button";
 import type { SignOutButtonProps } from "../../features/auth/components/sign-out";
 import type { SidebarSection, SidebarUser } from "../sidebar";
 
@@ -22,13 +21,6 @@ export interface TopNavProps {
   menuLabel?: string;
   /** The accessible name of the account button. */
   accountLabel?: string;
-  /**
-   * The button that asks the user for a feature, the last link of the app in
-   * the account panel, over the theme buttons: its texts and `onNext`, which gets
-   * each round of questions. It is always shown. Without `onNext` the idea is
-   * sent nowhere, so pass it to receive the suggestion.
-   */
-  suggest?: Partial<Omit<SuggestFeatureButtonProps, "iconOnly" | "size">>;
   /**
    * The texts of the theme buttons, in a block of their own in the account
    * panel, under the links of the app and over the user: `label`, the name of
