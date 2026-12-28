@@ -11,6 +11,8 @@ export type {
   FeatureSuggestion,
   SuggestFeatureButtonProps,
 } from "./suggest-feature-button";
+export { SuggestFeatureModal } from "./suggest-feature-modal";
+export type { SuggestFeatureModalProps } from "./suggest-feature-modal";
 export { ThemeToggle } from "./theme-toggle";
 export type { ThemeToggleProps } from "./theme-toggle";
 export { Loader } from "./loader";

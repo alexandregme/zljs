@@ -18,6 +18,8 @@ const REQUIRED_PROPS: NavigationProps = {
   onLogout: () => {},
 };
 
+const IDEA = "Tell the customer when the delivery leaves";
+
 const DESKTOP = true;
 const MOBILE = false;
 
@@ -189,6 +191,35 @@ describe("<Navigation /> - Custom Props", () => {
 
     expect(sidebar()).toBeInTheDocument();
     expect(topNav()).not.toBeInTheDocument();
+  });
+
+  it("keeps the suggestion of <Navigation /> open when the screen crosses the width", () => {
+    const media = stubMatchMedia(DESKTOP);
+    render(<Navigation {...REQUIRED_PROPS} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Suggest a feature" }));
+    fireEvent.change(screen.getByRole("textbox", { name: "Your idea" }), {
+      target: { value: IDEA },
+    });
+    act(() => {
+      media.change(MOBILE);
+    });
+
+    expect(
+      within(screen.getByRole("dialog")).getByRole("textbox", {
+        name: "Your idea",
+      }),
+    ).toHaveValue(IDEA);
+
+    act(() => {
+      media.change(DESKTOP);
+    });
+
+    expect(
+      within(screen.getByRole("dialog")).getByRole("textbox", {
+        name: "Your idea",
+      }),
+    ).toHaveValue(IDEA);
   });
 
   it("stops listening to the screen when <Navigation /> leaves", () => {

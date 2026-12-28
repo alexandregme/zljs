@@ -8,6 +8,15 @@ A change that needs action in an app has a **Migration** note. When updating, re
 
 ## [Unreleased]
 
+### Added
+
+- `SuggestFeatureModal`: the modal of `SuggestFeatureButton`, apart from the button, with the same texts and `onNext`
+- `modal` on `SuggestFeatureButton`, `true` by default: with `modal={false}` the button only opens the modal, and a `SuggestFeatureModal` somewhere else in the page shows it, so it stays open when the button leaves the page
+
+### Fixed
+
+- The suggest feature modal of `Navigation` closed, and lost what the user wrote, when the screen crossed the width where the sidebar and the top bar swap, such as on opening the browser's inspector. `Navigation` now renders the modal itself. A `Sidebar` or a `TopNav` used alone is the same as before
+
 ## [3.29.0] - 2026-12-17
 
 ### Added

@@ -32,6 +32,13 @@ export interface SuggestFeatureButtonProps {
   iconOnly?: boolean;
   /** The size of the button. `lg` is for a touch screen. */
   size?: Size;
+  /**
+   * Whether the button renders the modal it opens, `true` by default. With
+   * `false` it only opens it, and a `SuggestFeatureModal` somewhere else on
+   * the page shows it and takes the texts and `onNext`: the modal then stays
+   * open, with what the user wrote, when the button leaves the page.
+   */
+  modal?: boolean;
   /** The title of the modal. By default, the `label`. */
   title?: string;
   /** The text the modal opens with, over the field for the idea. */

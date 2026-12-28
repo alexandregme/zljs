@@ -5,6 +5,7 @@ import type { FeatureQuestion } from "@zljs/core";
 import {
   appInitialState,
   SuggestFeatureButton,
+  SuggestFeatureModal,
   Toaster,
   useAppStore,
   useToastStore,
@@ -127,6 +128,33 @@ export const Sizes: Story = {
       ))}
     </div>
   ),
+};
+
+export const Modal: Story = {
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "`modal` says whether the button renders the modal it opens, `true` by default. With `modal={false}` it only opens it, and a `SuggestFeatureModal` somewhere else in the page shows it and takes the texts and `onNext`. That is for a button that can leave the page while the modal is open: the modal stays, with what the user wrote. `Navigation` does it, because it swaps the sidebar for the top bar when the screen crosses the width.",
+      },
+    },
+  },
+  args: { modal: false },
+  render: (args) => (
+    <>
+      <SuggestFeatureButton {...args} />
+      <SuggestFeatureModal onNext={noQuestions} />
+    </>
+  ),
+  play: async ({ canvas, userEvent }) => {
+    await userEvent.click(
+      canvas.getByRole("button", { name: "Suggest a feature" }),
+    );
+
+    await expect(
+      await within(document.body).findAllByRole("dialog"),
+    ).toHaveLength(1);
+  },
 };
 
 export const Rounds: Story = {

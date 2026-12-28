@@ -295,6 +295,17 @@ describe("<SuggestFeatureButton /> - Custom Props", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("renders <SuggestFeatureButton /> with modal false", () => {
+    render(<SuggestFeatureButton modal={false} />);
+
+    fireEvent.click(screen.getByRole("button", { name: "Suggest a feature" }));
+
+    expect(useAppStore.getState().isModalOpen("zljs-suggest-feature")).toBe(
+      true,
+    );
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
   it("renders <SuggestFeatureButton /> with a label and no title", () => {
     render(<SuggestFeatureButton label="Sugerir" />);
 

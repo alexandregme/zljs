@@ -1,30 +1,28 @@
 "use client";
 import { Button } from "../../../../core/button";
 import { useAppStore } from "../../state";
-import { ConnectedModal } from "../connected-modal";
-import {
-  SUGGEST_FEATURE_MODAL_ID,
-  suggestFeatureNoQuestions,
-} from "./suggest-feature-button.const";
+import { SuggestFeatureModal } from "../suggest-feature-modal";
+import { SUGGEST_FEATURE_MODAL_ID } from "./suggest-feature-button.const";
 import type { SuggestFeatureButtonProps } from "./suggest-feature-button.interface";
-import { SuggestFeatureSteps } from "./steps/suggest-feature-steps";
 
 export const SuggestFeatureButton = ({
   label = "Suggest a feature",
   iconOnly = false,
   size = "md",
+  modal = true,
   title,
-  intro = "Tell us what you want the app to do. We will ask a few questions to understand it.",
-  descriptionLabel = "Your idea",
-  startLabel = "Start",
-  continueLabel = "Continue",
-  loadingLabel = "Loading",
-  thanks = "Thanks! We got your suggestion.",
-  closeLabel = "Done",
-  errorMessage = "Could not send your answers. Try again.",
-  onNext = suggestFeatureNoQuestions,
+  intro,
+  descriptionLabel,
+  startLabel,
+  continueLabel,
+  loadingLabel,
+  thanks,
+  closeLabel,
+  errorMessage,
+  onNext,
 }: SuggestFeatureButtonProps) => {
   const openModal = useAppStore((s) => s.openModal);
+  const buttonLabel = iconOnly ? label : undefined;
 
   const suggest = (): void => {
     openModal(SUGGEST_FEATURE_MODAL_ID);
@@ -36,13 +34,15 @@ export const SuggestFeatureButton = ({
         color="ghost"
         size={size}
         icon="Lightbulb"
-        aria-label={iconOnly ? label : undefined}
+        aria-label={buttonLabel}
         onClick={suggest}
       >
         {!iconOnly && label}
       </Button>
-      <ConnectedModal modalId={SUGGEST_FEATURE_MODAL_ID} title={title ?? label}>
-        <SuggestFeatureSteps
+      {modal && (
+        <SuggestFeatureModal
+          label={label}
+          title={title}
           intro={intro}
           descriptionLabel={descriptionLabel}
           startLabel={startLabel}
@@ -53,7 +53,7 @@ export const SuggestFeatureButton = ({
           errorMessage={errorMessage}
           onNext={onNext}
         />
-      </ConnectedModal>
+      )}
     </>
   );
 };
