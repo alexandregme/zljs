@@ -15,15 +15,15 @@ export const PreviewPanel = ({
   const srcdoc = code ? buildPreviewHtml(code) : "";
 
   return (
-    <section className="flex flex-col flex-1 bg-white">
+    <section className="flex flex-col flex-1 bg-zl-page">
       {/* Toolbar */}
-      <div className="flex items-center gap-2 px-4 h-10 border-b border-gray-200 shrink-0">
+      <div className="flex items-center gap-2 px-4 h-10 border-b border-zl-border bg-zl-surface shrink-0">
         <button
           onClick={() => showCode && onToggleCode()}
           className={`px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
             !showCode
-              ? "bg-gray-900 text-white"
-              : "text-gray-500 hover:bg-gray-100"
+              ? "bg-zl-primary-bg text-zl-primary-on"
+              : "text-zl-text-soft hover:bg-zl-surface-muted"
           }`}
         >
           Preview
@@ -32,8 +32,8 @@ export const PreviewPanel = ({
           onClick={() => !showCode && onToggleCode()}
           className={`px-3 py-1 text-xs font-medium rounded-md transition-colors cursor-pointer ${
             showCode
-              ? "bg-gray-900 text-white"
-              : "text-gray-500 hover:bg-gray-100"
+              ? "bg-zl-primary-bg text-zl-primary-on"
+              : "text-zl-text-soft hover:bg-zl-surface-muted"
           }`}
         >
           Code
@@ -43,9 +43,9 @@ export const PreviewPanel = ({
       {/* Content */}
       <div className="flex-1 overflow-hidden">
         {!code ? (
-          <div className="flex flex-col items-center justify-center h-full text-gray-400 gap-2">
+          <div className="flex flex-col items-center justify-center h-full text-zl-text-soft gap-2">
             <svg
-              className="w-12 h-12 text-gray-300"
+              className="w-12 h-12 text-zl-muted"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -67,7 +67,7 @@ export const PreviewPanel = ({
           <iframe
             srcDoc={srcdoc}
             title="Preview"
-            className="w-full h-full border-0"
+            className="w-full h-full border-0 bg-white"
             sandbox="allow-scripts"
           />
         )}

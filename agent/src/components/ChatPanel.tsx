@@ -45,16 +45,16 @@ export const ChatPanel = ({
   };
 
   return (
-    <aside className="flex flex-col w-[420px] min-w-[320px] border-r border-gray-200 bg-[#0F172A]">
+    <aside className="flex flex-col w-[420px] min-w-[320px] border-r border-zl-border bg-zl-surface">
       {/* Messages */}
       <div className="flex-1 overflow-y-auto p-4 space-y-3">
         {messages.length === 0 && (
           <div className="space-y-4 pt-8">
             <div className="text-center">
-              <h2 className="text-lg font-semibold text-white mb-1">
+              <h2 className="text-lg font-semibold text-zl-text mb-1">
                 What do you want to build?
               </h2>
-              <p className="text-sm text-slate-400">
+              <p className="text-sm text-zl-text-soft">
                 Describe a UI and I'll generate it for you.
               </p>
             </div>
@@ -63,7 +63,7 @@ export const ChatPanel = ({
                 <button
                   key={prompt}
                   onClick={() => handleSuggestedPrompt(prompt)}
-                  className="w-full text-left px-4 py-3 text-sm text-slate-300 bg-slate-800/50 rounded-lg border border-slate-700/50 hover:bg-slate-700/50 hover:border-slate-600 transition-colors cursor-pointer"
+                  className="w-full text-left px-4 py-3 text-sm text-zl-text bg-zl-surface-muted rounded-md border border-zl-border hover:bg-zl-surface-hover transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zl-primary"
                 >
                   {prompt}
                 </button>
@@ -75,10 +75,10 @@ export const ChatPanel = ({
         {messages.map((msg, i) => (
           <div
             key={i}
-            className={`px-4 py-3 rounded-lg text-sm leading-relaxed ${
+            className={`px-4 py-3 rounded-md text-sm leading-relaxed ${
               msg.role === "user"
-                ? "bg-blue-600 text-white ml-8"
-                : "bg-slate-800 text-slate-200 mr-4"
+                ? "bg-zl-primary-bg text-zl-primary-on ml-8"
+                : "bg-zl-surface-muted text-zl-text mr-4"
             }`}
           >
             <div className="whitespace-pre-wrap">{msg.displayContent}</div>
@@ -86,9 +86,9 @@ export const ChatPanel = ({
         ))}
 
         {isStreaming && messages[messages.length - 1]?.role !== "assistant" && (
-          <div className="px-4 py-3 bg-slate-800 rounded-lg mr-4">
-            <div className="flex items-center gap-2 text-sm text-slate-400">
-              <span className="inline-block w-1.5 h-1.5 bg-blue-400 rounded-full animate-pulse" />
+          <div className="px-4 py-3 bg-zl-surface-muted rounded-md mr-4">
+            <div className="flex items-center gap-2 text-sm text-zl-text-soft">
+              <span className="inline-block w-1.5 h-1.5 bg-zl-primary rounded-full animate-pulse" />
               Generating...
             </div>
           </div>
@@ -98,10 +98,7 @@ export const ChatPanel = ({
       </div>
 
       {/* Input */}
-      <form
-        onSubmit={handleSubmit}
-        className="p-4 border-t border-slate-700/50"
-      >
+      <form onSubmit={handleSubmit} className="p-4 border-t border-zl-border">
         <div className="flex gap-2">
           <textarea
             value={input}
@@ -110,12 +107,12 @@ export const ChatPanel = ({
             placeholder="Describe the UI you want..."
             disabled={isStreaming}
             rows={2}
-            className="flex-1 px-3 py-2 bg-slate-800 border border-slate-600 rounded-lg text-sm text-white placeholder-slate-500 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:opacity-50"
+            className="flex-1 px-3 py-2 bg-zl-surface border border-zl-border-strong rounded-md text-sm text-zl-text placeholder:text-zl-muted resize-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zl-primary disabled:bg-zl-surface-muted disabled:cursor-not-allowed"
           />
           <button
             type="submit"
             disabled={isStreaming || !input.trim()}
-            className="self-end px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-500 disabled:opacity-40 disabled:cursor-not-allowed transition-colors cursor-pointer"
+            className="self-end px-4 py-2 bg-zl-primary-bg text-zl-primary-on text-sm font-medium rounded-md hover:bg-zl-primary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zl-primary"
           >
             Send
           </button>

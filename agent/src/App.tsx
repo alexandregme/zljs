@@ -9,7 +9,7 @@ export const App = () => {
   const [showCode, setShowCode] = useState(false);
 
   return (
-    <div className="flex flex-col h-screen bg-gray-50">
+    <div className="flex flex-col h-screen bg-zl-page text-zl-text">
       <Header />
       <main className="flex flex-1 overflow-hidden">
         <ChatPanel

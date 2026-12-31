@@ -1,4 +1,9 @@
 @import "tailwindcss";
+/* The colors, the theme (light, dark, or the one of the system) and the
+   scrollbar of the zljs components, so the agent looks like the library. */
+@import "../../../core/styles/colors.css";
+@import "../../../core/styles/theme.css";
+@import "../../../core/styles/scrollbar.css";
 
 body {
   margin: 0;
