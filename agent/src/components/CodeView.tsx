@@ -14,14 +14,14 @@ export const CodeView = ({ code }: CodeViewProps) => {
   };
 
   return (
-    <div className="relative h-full overflow-auto bg-[#0d1117]">
+    <div className="relative h-full overflow-auto bg-zl-surface">
       <button
         onClick={handleCopy}
-        className="absolute top-3 right-3 px-3 py-1.5 text-xs font-medium text-slate-300 bg-slate-700 rounded-md hover:bg-slate-600 transition-colors cursor-pointer"
+        className="absolute top-3 right-3 px-3 py-1.5 text-xs font-medium text-zl-text bg-zl-surface-muted rounded-md hover:bg-zl-surface-hover transition-colors cursor-pointer"
       >
         {copied ? "Copied!" : "Copy Code"}
       </button>
-      <pre className="p-4 pt-12 text-sm text-emerald-400 font-mono leading-relaxed whitespace-pre-wrap">
+      <pre className="p-4 pt-12 text-sm text-zl-text font-mono leading-relaxed whitespace-pre-wrap">
         {code}
       </pre>
     </div>
